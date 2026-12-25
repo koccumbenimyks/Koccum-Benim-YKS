@@ -2,6 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koççum Benim YKS</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="claude:search" content="YKS hazırlık uygulaması. Konu takibi, deneme net hesabı, haftalık ders programı, sınav geri sayımı ve soru çözme kronometresi içerir.">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--card:#fff;--ink:#000;--mute:#555;--line:#ccc;--acc:#000;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -196,5 +199,12 @@ function selam(){const s=$('#selam');if(s)s.textContent=d.ad?'Hoş geldin, '+d.a
 function kart(){const h=d.h||{},hd=$('#hd');if(!hd)return;const n=[h.t!==''&&h.t!=null?'TYT '+h.t:'',h.a!==''&&h.a!=null?'AYT '+h.a:''].filter(Boolean).join(' · '),gf=[h.ht!==''&&h.ht!=null?'TYT '+h.ht:'',h.ha!==''&&h.ha!=null?'AYT '+h.ha:''].filter(Boolean).join(' · '),he=[h.u,h.b].filter(Boolean).join(' · ');const satir=[d.ad?`<b>${esc(d.ad)}</b>`+(d.alan?` · ${esc(d.alan)}`:''):'',n?`Net: ${n}`:'',gf?`Hedef: ${gf}`:'',he?esc(he):''].filter(Boolean);hd.innerHTML=satir.length?`<div class="hero">${satir.join('<br>')}</div>`:''}
 selam();kart();
 if(!atla())hesap();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
 </script>
 </body></html>
