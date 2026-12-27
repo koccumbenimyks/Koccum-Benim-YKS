@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.koccum_benim_yks.twa",
+        "sha256_cert_fingerprints": ["22:EC:9A:AF:19:DF:EB:53:7F:17:1C:EC:73:E8:D1:E8:BF:BF:2A:DD:4E:AC:54:A4:C5:DB:A4:5A:EC:4F:E3:09"]
+      }
+    }]
