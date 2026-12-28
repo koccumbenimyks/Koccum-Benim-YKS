@@ -182,7 +182,7 @@ try{const r=firebase.firestore().doc('users/'+u.uid),n=await r.get();let uz=null
 if(d.uid!==u.uid||(uz&&uz.z>(d.z||0))){const y=Object.assign(uz||(d.uid?{}:d),yeni||{});y.uid=u.uid;if(!uz)await r.set(paket(y));localStorage.yks=JSON.stringify(y);location.reload();return}
 ref=r;save();if(ADMIN&&u.uid===ADMIN)window.yonet=yonet;g.remove();
 const c=document.createElement('button');c.textContent='Çıkış yap';c.onclick=async()=>{clearTimeout(bek);try{await ref.set(paket(d))}catch(e){return}ref=null;await au.signOut();localStorage.removeItem('yks');location.reload()};window.cikis=c.onclick}catch(e){de('Veriler alınamadı. Sayfayı yenile.')}})}
-if(d.lv){$('#sf').previousElementSibling.remove();$('#sf').innerHTML='';const b=document.createElement('button');b.textContent='Başla';b.onclick=()=>$('#in').remove();$('#sf').append(b)}
+if(d.lv){const bugun=new Date().toISOString().slice(0,10);if(localStorage.hosgeldin===bugun){$('#in')?.remove()}else{$('#sf').previousElementSibling.remove();$('#sf').innerHTML='';const b=document.createElement('button');b.textContent='Başla';b.onclick=()=>{localStorage.hosgeldin=bugun;$('#in').remove()};$('#sf').append(b)}}
 const tema=()=>{if(d.th)document.documentElement.dataset.theme=d.th;else delete document.documentElement.dataset.theme};tema();
 function ayarlar(){$('#sheet')?.remove();const p=document.createElement('div');p.id='sheet';const k=document.createElement('div');p.append(k);p.onclick=e=>{if(e.target==p)p.remove()};
 const bas=t=>{const h=document.createElement('b');h.textContent=t;k.append(h)};
