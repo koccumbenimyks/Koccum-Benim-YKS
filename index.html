@@ -117,7 +117,8 @@ function chart(){const L=d.n.map((x,i)=>({x,i})).filter(o=>(o.x.s||'TYT')==sn).s
 function denemeDetay(i){const el=$('#dnDetay'),x=d.n[i];if(!el||!x)return;el.style.display='block';let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>${esc(x.a)} <small style="opacity:.7">(${esc(x.s||'TYT')})</small></b><b>${x.n} net</b></div>`;const keys=x.dy?Object.keys(x.dy):(x.d?Object.keys(x.d):[]);keys.forEach(k=>{const v=x.dy?x.dy[k]:null,nt=v?v.n:x.d[k],yk=x.yk?.[k]||[];h+=`<div style="padding:4px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem"><span>${esc(k)}</span><span style="display:flex;align-items:center;gap:6px">${v?`${v.d}D · <b style="color:#e11d48">${v.y}Y</b> · `:''}<b>${nt} net</b><button onclick="yanlisKonuSec(${i},'${k.replace(/'/g,"\\'")}')" style="padding:2px 6px;font-size:.75rem;border-radius:6px">+ Konu</button></span></div>${yk.length?`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${yk.map(k2=>`<span style="display:inline-flex;align-items:center;gap:4px;background:#e11d481a;color:#e11d48;border:1px solid #e11d4844;padding:2px 8px;border-radius:99px;font-size:.75rem">${esc(k2)} <b onclick="d.n[${i}].yk['${k.replace(/'/g,"\\'")}']=d.n[${i}].yk['${k.replace(/'/g,"\\'")}'].filter(z=>z!='${k2.replace(/'/g,"\\'")}');save();draw();denemeDetay(${i})" style="cursor:pointer;font-size:.9rem;line-height:1">×</b></span>`).join('')}</div>`:''}</div>`});el.innerHTML=h}
 const G="Pzt,Sal,Çar,Per,Cum,Cmt,Paz".split(',');
 let tab=2,ders="Türkçe",t0=0,q=0;
-const sec=()=>t0?Math.floor((Date.now()-t0)/1000):q;
+const mSec=()=>Object.values(d.ds||{}).reduce((a,b)=>a+(b.m||0),0)*60;
+const sec=()=>mSec()+(t0?Math.floor((Date.now()-t0)/1000):q);
 const fmt=s=>[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
 const opt=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
 const V=[
@@ -161,7 +162,7 @@ function netOnizle(){const D=denemeDersleri();let t=0;D.forEach(([,m],i)=>{const
 function net(){const D=denemeDersleri(),bugun=new Date().toISOString().slice(0,10),t=$('#dt')?.value||bugun;if(t>bugun){$('#err').textContent='İleri bir tarih seçemezsin.';return}let top=0,detay={},dy={},girildi=false;for(let i=0;i<D.length;i++){const[ad,m]=D[i],dv=$('#dg'+i).value,yv=$('#yn'+i).value,a=+dv||0,b=+yv||0;if(dv!==''||yv!=='')girildi=true;if(a<0||b<0||a+b>m){$('#err').textContent=`${ad} için doğru + yanlış en fazla ${m} olabilir.`;return}const nt=Number((a-b/4).toFixed(2));top+=nt;detay[ad]=nt;dy[ad]={d:a,y:b,n:nt}}if(!girildi){$('#err').textContent='En az bir ders için doğru/yanlış gir.';return}$('#err').textContent='';d.n.unshift({s:sn,a:($('#yy').value+' '+$('#ad').value).trim(),n:Number(top.toFixed(2)),t,d:detay,dy});save();draw()}
 function plan(){const a=$('#is').value.trim();if(a){d.p.push({a,g:$('#gn').value});save();draw()}}
 function del(k,i){d[k].splice(i,1);save();draw()}
-function run(){if(t0){q=sec();t0=0}else t0=Date.now()-q*1000;draw()}
+function run(){if(t0){q=Math.floor((Date.now()-t0)/1000);t0=0}else t0=Date.now()-q*1000;draw()}
 const days=()=>{const l=d.lv||'12',y=l=='12'||l=='M';$('#say').innerHTML=y?flip(String(Math.max(0,Math.ceil((new Date('2027-06-19T10:15:00+03:00')-Date.now())/864e5)))):'';$('#say').hidden=!y;$('#sk').textContent=y?'gün kaldı · TYT 19 Haziran 2027':l+'. sınıf: YKS tarihin henüz açıklanmadı. Temelini şimdiden kur!'};
 $('#lv').value=d.lv||'12';$('#lv').onchange=e=>{d.lv=e.target.value;save();days();sev()};
 function flip(t){return t.split(':').map(x=>`<span class="flip">${x}</span>`).join('')}
