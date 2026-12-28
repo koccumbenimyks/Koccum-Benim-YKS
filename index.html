@@ -103,9 +103,40 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={TYT:{"Türkçe":"Sözcükte anlam,Cümlede anlam,Paragraf,Ses bilgisi,Yazım ve noktalama,Sözcükte yapı,Sözcük türleri,Fiiller,Cümlenin ögeleri,Anlatım bozukluğu","Matematik":"Temel kavramlar,Sayı basamakları,Bölünebilme,EBOB ve EKOK,Rasyonel sayılar,Eşitsizlik ve mutlak değer,Üslü ve köklü sayılar,Çarpanlara ayırma,Oran orantı,Problemler,Mantık,Kümeler,Fonksiyonlar,Permütasyon ve olasılık,Veri","Geometri":"Açılar,Üçgenler,Çokgenler ve dörtgenler,Çember ve daire,Analitik geometri,Katı cisimler","Fizik":"Fizik bilimi,Madde,Hareket ve kuvvet,Enerji,Isı ve sıcaklık,Elektrostatik,Elektrik ve manyetizma,Basınç ve kaldırma,Dalgalar,Optik","Kimya":"Kimya bilimi,Atom ve periyodik sistem,Etkileşimler,Maddenin halleri,Kimyanın kanunları ve mol,Karışımlar,Asit baz ve tuz,Kimya her yerde","Biyoloji":"Canlıların özellikleri,Hücre,Sınıflandırma,Hücre bölünmeleri,Kalıtım,Ekosistem","Tarih":"Tarih bilimi,İlk ve Orta Çağ,Osmanlı,İnkılap tarihi","Coğrafya":"Doğa ve insan,Harita bilgisi,İklim,Yer şekilleri,Nüfus,Afetler","Felsefe":"Bilgi,Varlık,Ahlak,Sanat,Din,Siyaset,Bilim","Din":"İnanç,İbadet,Ahlak,Hz. Muhammed"},
 AYT:{"Matematik":"Polinomlar,İkinci derece denklemler,Parabol,Eşitsizlikler,Trigonometri,Logaritma,Diziler,Limit,Türev,İntegral,Olasılık","Geometri":"Üçgenler,Dörtgenler,Çember ve daire,Analitik geometri,Çemberin analitiği,Katı cisimler","Fizik":"Vektörler,Kuvvet ve hareket,Tork ve denge,İtme ve momentum,Elektrik ve manyetizma,Çembersel hareket,Harmonik hareket,Dalga mekaniği,Atom fiziği,Modern fizik","Kimya":"Modern atom teorisi,Gazlar,Sıvı çözeltiler,Tepkimelerde enerji,Tepkime hızı,Kimyasal denge,Asit baz dengesi,Elektrokimya,Organik kimya","Biyoloji":"Sinir ve endokrin sistem,Duyu organları,Destek ve hareket,Sindirim,Dolaşım,Solunum,Boşaltım,Üreme,Ekoloji,Protein sentezi,Fotosentez,Hücresel solunum,Bitki biyolojisi","Edebiyat":"Şiir bilgisi,Edebi sanatlar,İslamiyet öncesi,Halk edebiyatı,Divan edebiyatı,Tanzimat,Servetifünun,Milli edebiyat,Cumhuriyet dönemi,Edebi akımlar","Tarih":"İlk Türk devletleri,İslam tarihi,Osmanlı,Kurtuluş Savaşı,Atatürkçülük,Çağdaş Türk ve dünya tarihi","Coğrafya":"Ekosistem,Nüfus politikaları,Türkiye ekonomisi,Bölgeler ve ülkeler,Çevre ve toplum","Felsefe grubu":"Felsefe,Psikoloji,Sosyoloji,Mantık","Din":"Din ve hayat,İslam düşüncesi,Dünya dinleri"}};
 Object.assign(T,{
-'9. sınıf':{Matematik:'Sayılar,Nicelikler ve değişimler,Geometrik şekiller,Eşlik ve benzerlik,Algoritma ve bilişim,İstatistiksel araştırma süreci,Veriden olasılığa',Fizik:'Fizik bilimi ve kariyer keşfi,Kuvvet ve hareket,Akışkanlar,Enerji',Kimya:'Etkileşim,Çeşitlilik,Sürdürülebilirlik',Biyoloji:'Yaşam,Organizasyon',Edebiyat:'Sözün inceliği,Anlam arayışı,Anlamın yapı taşları,Dilin zenginliği'},
-'10. sınıf':{Matematik:'Geometrik şekiller,İstatistiksel araştırma süreci,Sayılar,Nicelikler ve değişimler,Sayma algoritma ve bilişim,Analitik inceleme,Veriden olasılığa',Fizik:'Kuvvet ve hareket,Enerji,Elektrik,Dalgalar',Kimya:'Etkileşim,Çeşitlilik,Sürdürülebilirlik',Biyoloji:'Enerji,Ekoloji'},
-'11. sınıf':{Matematik:'Trigonometrik fonksiyonlar,Üstel ve logaritmik fonksiyonlar,Fonksiyonlarda bileşke,Dörtgenler ve çokgenler,İstatistik',Fizik:'Kuvvet ve hareket,Elektrik ve manyetizma,Optik',Kimya:'Tepkimelerde enerji,Tepkime hızı ve denge,Asit baz ve çözünürlük,Sürdürülebilirlik',Biyoloji:'Tepki,Homeostazi',Edebiyat:'Tiyatro,Roman,Biyografi,Orhun Abideleri'}});
+'9. sınıf':{
+  Matematik:'Sayılar,Nicelikler ve değişimler,Geometrik şekiller,Eşlik ve benzerlik,Algoritma ve bilişim,İstatistiksel araştırma süreci,Veriden olasılığa',
+  Fizik:'Fizik bilimi ve kariyer keşfi,Kuvvet ve hareket,Akışkanlar,Enerji',
+  Kimya:'Etkileşim,Çeşitlilik,Sürdürülebilirlik',
+  Biyoloji:'Yaşam,Organizasyon',
+  Edebiyat:'Sözün inceliği,Anlam arayışı,Anlamın yapı taşları,Dilin zenginliği',
+  Tarih:'Tarih ve zaman,İnsanlığın ilk dönemleri,Orta Çağda dünya,İlk ve Orta Çağlarda Türk dünyası,İslam medeniyetinin doğuşu,İlk Türk İslam devletleri',
+  Coğrafya:'Doğa ve insan,Dünyanın şekli ve hareketleri,Coğrafi konum,Harita bilgisi,Atmosfer ve iklim,Yerleşmeler',
+  'Din Kültürü':'Bilgi ve inanç,Din ve İslam,İslam ve ibadet,Gençlik ve değerler,Gönül coğrafyamız'
+},
+'10. sınıf':{
+  Matematik:'Geometrik şekiller,İstatistiksel araştırma süreci,Sayılar,Nicelikler ve değişimler,Sayma algoritma ve bilişim,Analitik inceleme,Veriden olasılığa',
+  Fizik:'Kuvvet ve hareket,Enerji,Elektrik,Dalgalar',
+  Kimya:'Etkileşim,Çeşitlilik,Sürdürülebilirlik',
+  Biyoloji:'Enerji,Ekoloji',
+  Edebiyat:'Hikâye,Şiir,Destan ve efsane,Roman,Tiyatro,Anı,Haber metni,Gezi yazısı',
+  Tarih:'Selçuklu Türkiyesi,Beylikten devlete Osmanlı,Devletleşme sürecinde savaşçılar,Beylikten devlete Osmanlı medeniyeti,Dünya gücü Osmanlı,Osmanlı merkez teşkilatı,Osmanlı toplum düzeni',
+  Coğrafya:'İç kuvvetler,Dış kuvvetler,Su toprak ve bitki varlığı,Nüfus ve göç,Ekonomik faaliyetler,Doğal afetler',
+  Felsefe:'Felsefeyi tanıma,Felsefe ile düşünme,Felsefenin temel konuları,Felsefi okuma ve yazma',
+  'Din Kültürü':'Allah insan ilişkisi,Hz. Muhammed ve gençlik,Din ve hayat,Ahlaki tutum ve davranışlar,İslam düşüncesinde yorumlar'
+},
+'11. sınıf':{
+  Matematik:'Trigonometrik fonksiyonlar,Üstel ve logaritmik fonksiyonlar,Fonksiyonlarda bileşke,Dörtgenler ve çokgenler,İstatistik',
+  Fizik:'Kuvvet ve hareket,Elektrik ve manyetizma,Optik',
+  Kimya:'Tepkimelerde enerji,Tepkime hızı ve denge,Asit baz ve çözünürlük,Sürdürülebilirlik',
+  Biyoloji:'Tepki,Homeostazi',
+  Edebiyat:'Tiyatro,Roman,Biyografi,Orhun Abideleri,Sohbet ve fıkra,Makale,Eleştiri,Mülakat ve röportaj',
+  Tarih:'Değişen dünya dengeleri,Değişim çağında Avrupa ve Osmanlı,Uluslararası ilişkilerde denge stratejisi,Devrimler çağında değişen devlet-toplum ilişkileri,Sermaye ve emek,XIX ve XX. yüzyılda değişen gündelik hayat',
+  Coğrafya:'Biyoçeşitlilik,Ekosistem,Nüfus politikaları,Şehirlerin fonksiyonları,Türkiye ekonomisi,Ülkeler arası etkileşim,Küresel ortam,Çevre ve toplum',
+  Felsefe:'MÖ 6. yüzyıl - MS 2. yüzyıl felsefesi,MS 2. yüzyıl - MS 15. yüzyıl felsefesi,15. yüzyıl - 17. yüzyıl felsefesi,18. yüzyıl - 19. yüzyıl felsefesi,20. yüzyıl felsefesi',
+  'Din Kültürü':'Dünya ve ahiret,Kuranda bazı kavramlar,İnançla ilgili meseleler,Yahudilik ve Hristiyanlık'
+}
+});
+
 let sn='TYT';
 const kod=()=>sn=='TYT'?'T':sn=='AYT'?'A':'G'+parseInt(sn);
 function sev(){sn=+d.lv<12?d.lv+'. sınıf':'TYT';ders='Matematik';bk=null;draw()}
