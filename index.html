@@ -27,7 +27,7 @@ progress{width:100%;accent-color:var(--acc)}small{color:var(--mute)}
 @keyframes g{from{width:0}}.col{transform-box:fill-box;transform-origin:bottom;animation:u .8s ease-out}@keyframes u{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .seg .on{background:var(--ink);color:var(--bg)}.hero{color:var(--ink);background:var(--bg);border:1px solid var(--line);box-shadow:none}.ring b{background:var(--bg)}
 .flip{display:inline-block;position:relative;font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15;padding:0 .08em;margin:0 .12em;color:var(--ink);font-variant-numeric:tabular-nums}.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:.04em;background:var(--bg)}
-#time{font-size:min(23vw,7.5rem);white-space:nowrap}#say{font-size:6rem}
+#say{font-size:6rem}
 #in{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:32px;text-align:center}#in q{font-size:1.6rem;max-width:22ch}#in button{background:var(--ink);color:var(--bg);font-weight:700;padding:12px 40px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap"><style>
@@ -46,6 +46,31 @@ button,input,select,textarea{border-radius:14px!important}
 li{border:0;border-radius:14px;padding:12px;margin-bottom:6px;background:color-mix(in srgb,var(--acc) 9%,var(--bg))}
 input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:var(--acc)}progress{accent-color:var(--acc);height:12px}h3{color:var(--acc)}
 #in{background:var(--acc);color:#fff}#in small{color:#fff}#in button{background:#facc15;color:#111;border:0}
+  .mtime{
+  position:relative;
+  font-size:clamp(46px,13vw,66px);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+  text-align:center;
+  padding:28px 18px;
+  margin:10px 0 16px;
+  border-radius:24px;
+  font-variant-numeric:tabular-nums;
+  color:var(--acc);
+  background:
+    radial-gradient(120% 100% at 50% 0%, color-mix(in srgb,var(--acc) 22%,transparent), transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb,var(--acc) 10%,transparent) 0%, color-mix(in srgb,var(--acc) 4%,transparent) 100%);
+  border:1px solid color-mix(in srgb,var(--acc) 28%,transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    inset 0 -10px 24px color-mix(in srgb,var(--acc) 8%,transparent),
+    0 12px 32px color-mix(in srgb,var(--acc) 18%,transparent),
+    0 2px 6px rgba(0,0,0,0.12);
+  text-shadow:0 4px 20px color-mix(in srgb,var(--acc) 35%,transparent);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap">
 <style>
