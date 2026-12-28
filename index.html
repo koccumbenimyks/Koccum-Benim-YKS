@@ -204,7 +204,7 @@ async function yonet(){const p=document.createElement('div');p.id='sheet';const 
 function selam(){const s=$('#selam');if(s)s.textContent=d.ad?'Hoş geldin, '+d.ad:''}
 function kart(){const h=d.h||{},hd=$('#hd');if(!hd)return;const n=[h.t!==''&&h.t!=null?'TYT '+h.t:'',h.a!==''&&h.a!=null?'AYT '+h.a:''].filter(Boolean).join(' · '),gf=[h.ht!==''&&h.ht!=null?'TYT '+h.ht:'',h.ha!==''&&h.ha!=null?'AYT '+h.ha:''].filter(Boolean).join(' · '),he=[h.u,h.b].filter(Boolean).join(' · ');const satir=[d.ad?`<b>${esc(d.ad)}</b>`+(d.alan?` · ${esc(d.alan)}`:''):'',n?`Net: ${n}`:'',gf?`Hedef: ${gf}`:'',he?esc(he):''].filter(Boolean);hd.innerHTML=satir.length?`<div class="hero">${satir.join('<br>')}</div>`:''}
 selam();kart();
-if(d.renk)document.documentElement.style.setProperty('--acc',d.renk);
+document.documentElement.style.setProperty('--acc',d.renk||'#4f46e5');
 if(!atla())hesap();
 </script>
 <script>
