@@ -306,7 +306,7 @@ draw = function() {
   if (TEST_MODU_HER_SEY_ACIK) return;
   document.querySelectorAll('#nav button').forEach((btn, i) => {
     if (PRO_SEKMELER.includes(i) && !kullaniciProMu) {
-      if (!btn.textContent.includes('🔒')) btn.textContent += ' 🔒';
+      btn.style.opacity = '0.45';
       btn.onclick = () => { $('#pro-kilit-modali').style.display = 'flex'; };
     }
   });
