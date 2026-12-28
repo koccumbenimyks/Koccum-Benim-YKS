@@ -153,7 +153,7 @@ if(+d.lv<12)sev();
 const atla=()=>{try{return localStorage.atla}catch(e){}};
 
 async function hesap(){
-const g=document.createElement('div');g.id='auth';document.body.append(g);
+const g=document.createElement('div');g.id='auth';if(d.uid)g.style.display='none';document.body.append(g);
 const nf=(id,t,m)=>`<input id="${id}" type="number" inputmode="decimal" min="0" max="${m}" step="0.25" placeholder="${t}">`;
 g.innerHTML=`<div><h1>Koççum Benim YKS</h1><div class="seg"><button id="t1" class="on">Giriş yap</button><button id="t2">Kayıt ol</button></div><p id="am" role="status"></p><input id="an" placeholder="Adın" autocomplete="given-name" maxlength="40" hidden><input id="ae" type="email" placeholder="E-posta" autocomplete="email"><input id="ap" type="password" placeholder="Şifre" autocomplete="current-password">
 <div id="kf" hidden><b>Sınıfın</b><div id="ks"></div><b>Alanın</b><div id="al"></div><div id="kh"><b>Netlerin ve hedefin</b>${nf('h1','Şu anki TYT netin',120)}${nf('h2','Şu anki AYT netin',80)}${nf('h3','Hedef TYT netin',120)}${nf('h4','Hedef AYT netin',80)}<input id="hu" placeholder="Üniversite ara" autocomplete="off"><div class="ara"></div><input id="hb" placeholder="Bölüm ara" autocomplete="off"><div class="ara"></div></div><label id="kvkk"><input type="checkbox" id="ok"> Adımın, e-postamın ve çalışma verilerimin saklanmasını ve uygulama yöneticisinin görebilmesini kabul ediyorum.</label></div>
@@ -177,7 +177,7 @@ const kal=()=>au.setPersistence('local');
 $('#ag').onclick=()=>dene(async()=>{await kal();await au.signInWithEmailAndPassword($('#ae').value.trim(),$('#ap').value)});
 $('#au').onclick=async()=>{yeni=profil();if(!yeni)return;if($('#ap').value.length<6){$('#am').textContent='Şifre en az 6 karakter olmalı.';return}try{await kal();await au.createUserWithEmailAndPassword($('#ae').value.trim(),$('#ap').value)}catch(e){yeni=null;$('#am').textContent='Kayıt olmadı. E-postayı kontrol et ya da giriş yap.'}};
 $('#as').onclick=()=>dene(async()=>{await au.sendPasswordResetEmail($('#ae').value.trim());de('Sıfırlama e-postası gönderildi.')});
-au.onAuthStateChanged(async u=>{if(!u){de('');return}
+au.onAuthStateChanged(async u=>{if(!u){g.style.display='';de('');return}
 try{const r=firebase.firestore().doc('users/'+u.uid),n=await r.get();let uz=null;if(n.exists){try{uz=JSON.parse(n.data().v||'null')}catch(e){uz=null}}
 if(d.uid!==u.uid||(uz&&uz.z>(d.z||0))){const y=Object.assign(uz||(d.uid?{}:d),yeni||{});y.uid=u.uid;if(!uz)await r.set(paket(y));localStorage.yks=JSON.stringify(y);location.reload();return}
 ref=r;save();if(ADMIN&&u.uid===ADMIN)window.yonet=yonet;g.remove();
