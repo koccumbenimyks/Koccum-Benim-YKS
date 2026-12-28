@@ -124,7 +124,7 @@ function kamp(){return `<h3>YouTube kamplarım</h3><div class="row"><input id="k
 function kampEkle(){const u=$('#ku').value.trim(),a=$('#ka').value.trim(),v=$('#kn').value.split('\n').map(t=>t.trim()).filter(Boolean).slice(0,500).map(t=>({t})),m=v.length||Math.floor(+$('#km').value);if(!/^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(u)||!a||!(m>0&&m<=500)){$('#ke').textContent='YouTube linki, kamp adı ve 1-500 arası video sayısı gir.';return}d.r.push({t:'YouTube kampı',a,u,m,c:0,w:{},v:v.length?v:null});save();draw()}
 function izle(i,j){const x=d.r[i];x.w[j]=!x.w[j];x.c=Object.values(x.w).filter(Boolean).length;save();draw()}
 V[4]=()=>banka()+(!bk&&kat==1?kamp():'');
-function draw(){kart();document.documentElement.style.setProperty('--acc',d.renk||['#4f46e5','4f46e5','#4f46e5','#4f46e5','#4f46e5'][tab]);$('#nav').innerHTML=['Konu','Deneme','Program','Süre','Kaynak'].map((x,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};draw()">${x}</button>`).join('')+'<button onclick="ayarlar()">Ayarlar</button>';$('#view').innerHTML=V[tab]()}
+function draw(){kart();document.documentElement.style.setProperty('--acc',d.renk||'#4f46e5');$('#nav').innerHTML=['Konu','Deneme','Program','Süre','Kaynak'].map((x,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};draw()">${x}</button>`).join('')+'<button onclick="ayarlar()">Ayarlar</button>';$('#view').innerHTML=V[tab]()}
   let _bt=null;
 function basiliBas(i){clearTimeout(_bt);_bt=setTimeout(()=>denemeSilMenu(i),2000)}
 function basiliBit(){clearTimeout(_bt)}
@@ -190,7 +190,7 @@ const sec=(t,on,f)=>{const b=document.createElement('button');b.textContent=t;if
 bas('Sınıf');[['9','9. sınıf'],['10','10. sınıf'],['11','11. sınıf'],['12','12. sınıf'],['M','Mezun']].forEach(([v,t])=>sec(t,(d.lv||'12')==v,()=>{d.lv=v;$('#lv').value=v;days();sev()}));
 bas('Alan');[['SAY','Sayısal'],['EA','Eşit ağırlık'],['SÖZ','Sözel'],['DİL','Dil']].forEach(([v,t])=>sec(t,(d.alan||'SAY')==v,()=>{d.alan=v;draw()}));
 bas('Tema');[['','Telefona uy'],['light','Açık'],['dark','Koyu']].forEach(([v,t])=>sec(t,(d.th||'')==v,()=>{d.th=v;tema()}));
-bas('Renk');[['','Sekmeye göre'],['#4f46e5','Mor'],['#be185d','Pembe'],['#047857','Yeşil'],['#1d4ed8','Mavi'],['#c2410c','Turuncu']].forEach(([v,t])=>sec(t,(d.renk||'')==v,()=>{d.renk=v;if(v)document.documentElement.style.setProperty('--acc',v);draw()}));
+bas('Renk');[['#4f46e5','Mor'],['#be185d','Pembe'],['#047857','Yeşil'],['#1d4ed8','Mavi'],['#c2410c','Turuncu']].forEach(([v,t])=>sec(t,(d.renk||'#4f46e5')==v,()=>{d.renk=v;document.documentElement.style.setProperty('--acc',v);draw()}));
 if(window.yonet)sec('Kullanıcılar',false,()=>setTimeout(window.yonet));
 if(window.cikis)sec('Çıkış yap',false,()=>window.cikis());
 document.body.append(p)}
