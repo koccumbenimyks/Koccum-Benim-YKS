@@ -594,6 +594,8 @@ function progBaslatGuvenli(){
 }
 if(document.readyState==='loading'){
   document.addEventListener('DOMContentLoaded',progBaslatGuvenli,{once:true});
+  setTimeout(()=>{if(!document.querySelector('#progPanel')){const d=document.createElement('div');d.textContent='PROG_YOK';d.style.cssText='position:fixed;top:8px;left:8px;z-index:9999;background:red;color:#fff;padding:4px 8px;font-size:12px';document.body.appendChild(d);}},1500);
+
 }else{
   progBaslatGuvenli();
 }
