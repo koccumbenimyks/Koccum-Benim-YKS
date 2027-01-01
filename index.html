@@ -615,7 +615,7 @@ window.addEventListener('load', () => {
 });
 
 </script>
-<script>
+  <script>
 window.addEventListener("load", function () {
   var oldPanel = document.getElementById("progPanel");
   if (oldPanel) oldPanel.remove();
@@ -692,7 +692,7 @@ window.addEventListener("load", function () {
     ]
   };
 
-  var AYT_SAY = {
+  var AYT_MAT_GEO = {
     "AYT Matematik": [
       "Polinomlar", "İkinci Dereceden Denklemler", "Karmaşık Sayılar", "Parabol",
       "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler",
@@ -701,7 +701,10 @@ window.addEventListener("load", function () {
     "AYT Geometri": [
       "Doğrunun Analitiği", "Çemberin Analitiği", "Dönüşüm Geometrisi",
       "Uzay Geometri", "Konikler"
-    ],
+    ]
+  };
+
+  var AYT_FEN = {
     "AYT Fizik": [
       "Vektörler", "Bağıl Hareket", "Newton'un Hareket Yasaları", "Bir Boyutta Sabit İvmeli Hareket",
       "Atışlar", "İş, Güç ve Enerji", "İtme ve Momentum", "Tork ve Denge",
@@ -729,9 +732,7 @@ window.addEventListener("load", function () {
     ]
   };
 
-  var AYT_EA = {
-    "AYT Matematik": AYT_SAY["AYT Matematik"],
-    "AYT Geometri": AYT_SAY["AYT Geometri"],
+  var AYT_EDEB_SOS1 = {
     "AYT Türk Dili ve Edebiyatı": [
       "Güzel Sanatlar ve Edebiyat", "Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
       "Söz Sanatları", "Olay Çevresinde Oluşan Edebi Metinler",
@@ -756,10 +757,7 @@ window.addEventListener("load", function () {
     ]
   };
 
-  var AYT_SOZ = {
-    "AYT Türk Dili ve Edebiyatı": AYT_EA["AYT Türk Dili ve Edebiyatı"],
-    "AYT Tarih-1": AYT_EA["AYT Tarih-1"],
-    "AYT Coğrafya-1": AYT_EA["AYT Coğrafya-1"],
+  var AYT_SOS2 = {
     "AYT Tarih-2": [
       "Tarih ve Zaman", "İlk ve Orta Çağlarda Türk Dünyası",
       "İslam Medeniyetinin Doğuşu", "Osmanlı Devleti'nde Kurumlar ve Toplum",
@@ -782,24 +780,43 @@ window.addEventListener("load", function () {
   };
 
   var AYT_DIL = {
-    "YDT Okuma ve Anlama": ["Paragraf", "Cümle Tamamlama", "Çeviri", "Anlamca En Yakın Cümle", "Diyalog Tamamlama", "Durum Soruları"],
-    "YDT Dil Bilgisi": ["Tenses", "Modals", "Passive & Causative", "Conditionals & Wish", "Relative Clauses", "Noun Clauses", "Gerunds & Infinitives", "Conjunctions & Transitions", "Prepositions", "Vocabulary & Phrasal Verbs"]
+    "YDT Okuma ve Anlama": [
+      "Paragraf", "Cümle Tamamlama", "Çeviri",
+      "Anlamca En Yakın Cümle", "Diyalog Tamamlama", "Durum Soruları"
+    ],
+    "YDT Dil Bilgisi": [
+      "Tenses", "Modals", "Passive & Causative", "Conditionals & Wish",
+      "Relative Clauses", "Noun Clauses", "Gerunds & Infinitives",
+      "Conjunctions & Transitions", "Prepositions", "Vocabulary & Phrasal Verbs"
+    ]
   };
-
-  function alanListesiGetir(alan) {
-    var out = {};
-    Object.keys(TYT_MUFREDAT).forEach(function (k) { out[k] = TYT_MUFREDAT[k]; });
-    var ayt = alan === "EA" ? AYT_EA : alan === "SÖZ" ? AYT_SOZ : alan === "DİL" ? AYT_DIL : AYT_SAY;
-    Object.keys(ayt).forEach(function (k) { out[k] = ayt[k]; });
-    return out;
-  }
 
   function sayfaAlaniniBul() {
     var txt = (document.body && document.body.innerText || "").toUpperCase();
-    if (txt.indexOf("· SÖZ") >= 0 || txt.indexOf("SÖZEL") >= 0) return "SÖZ";
+    if (txt.indexOf("· SÖZ") >= 0 || txt.indexOf("SÖZEL") >= 0) return "SOZ";
     if (txt.indexOf("· EA") >= 0 || txt.indexOf("EŞİT AĞIRLIK") >= 0) return "EA";
-    if (txt.indexOf("· DİL") >= 0 || txt.indexOf("YDT") >= 0) return "DİL";
+    if (txt.indexOf("· DİL") >= 0 || txt.indexOf("YDT") >= 0) return "DIL";
     return "SAY";
+  }
+
+  function aytListesiGetir(alan) {
+    var out = {};
+    var ekle = function (kaynak) {
+      Object.keys(kaynak).forEach(function (k) { out[k] = kaynak[k]; });
+    };
+    if (alan === "EA") {
+      ekle(AYT_MAT_GEO);
+      ekle(AYT_EDEB_SOS1);
+    } else if (alan === "SOZ") {
+      ekle(AYT_EDEB_SOS1);
+      ekle(AYT_SOS2);
+    } else if (alan === "DIL") {
+      ekle(AYT_DIL);
+    } else {
+      ekle(AYT_MAT_GEO);
+      ekle(AYT_FEN);
+    }
+    return out;
   }
 
   function bulCalismaInputu() {
@@ -817,11 +834,11 @@ window.addEventListener("load", function () {
   style.textContent = [
     "#progPickerPop{position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);max-height:76vh;overflow:auto;z-index:100000;background:#140d2b;border:1px solid rgba(129,114,255,.45);border-radius:20px;padding:14px;color:#f5f3ff;box-shadow:0 20px 50px rgba(0,0,0,.75);display:none}",
     "#progPickerPop.open{display:block}",
-    "#progPickerPop .pg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:14px;position:sticky;top:0;background:#140d2b;padding-bottom:8px;z-index:2}",
+    "#progPickerPop .pg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;position:sticky;top:0;background:#140d2b;padding-bottom:8px;z-index:2}",
     "#progPickerPop .pg-close{background:#271a4d;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer}",
-    "#progPickerPop .pg-alanlar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}",
-    "#progPickerPop .pg-alan{background:#1e143a;color:#ddd6fe;border:1px solid rgba(140,125,255,.25);border-radius:10px;padding:7px 4px;font-size:12px;font-weight:700;cursor:pointer}",
-    "#progPickerPop .pg-alan.active{background:#6d5dfc;color:#fff;border-color:#a5b4fc}",
+    "#progPickerPop .pg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}",
+    "#progPickerPop .pg-tab{background:#1e143a;color:#ddd6fe;border:1px solid rgba(140,125,255,.28);border-radius:12px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}",
+    "#progPickerPop .pg-tab.active{background:#6d5dfc;color:#fff;border-color:#a5b4fc}",
     "#progPickerPop .pg-ders{width:100%;text-align:left;background:#1e143a;color:#fff;border:1px solid rgba(140,125,255,.28);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}",
     "#progPickerPop .pg-ders.active{background:#6d5dfc;border-color:#8b7dff}",
     "#progPickerPop .pg-konular{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}",
@@ -832,18 +849,16 @@ window.addEventListener("load", function () {
   var pop = document.createElement("div");
   pop.id = "progPickerPop";
   pop.innerHTML =
-    '<div class="pg-head"><span>Ders ve Konu Seç</span><button type="button" class="pg-close" id="pgKapat">Kapat</button></div>' +
-    '<div class="pg-alanlar" id="pgAlanlar">' +
-      '<button type="button" class="pg-alan" data-alan="SAY">SAY</button>' +
-      '<button type="button" class="pg-alan" data-alan="EA">EA</button>' +
-      '<button type="button" class="pg-alan" data-alan="SÖZ">SÖZ</button>' +
-      '<button type="button" class="pg-alan" data-alan="DİL">DİL</button>' +
+    '<div class="pg-head"><span>Konu Seç</span><button type="button" class="pg-close" id="pgKapat">Kapat</button></div>' +
+    '<div class="pg-tabs">' +
+      '<button type="button" class="pg-tab active" data-sinav="TYT">TYT</button>' +
+      '<button type="button" class="pg-tab" data-sinav="AYT">AYT</button>' +
     '</div>' +
     '<div id="pgListe"></div>';
   document.body.appendChild(pop);
 
   var listeEl = document.getElementById("pgListe");
-  var aktifAlan = sayfaAlaniniBul();
+  var aktifSinav = "TYT";
   var aktifAcikDers = "";
 
   function inputaYaz(val) {
@@ -854,18 +869,20 @@ window.addEventListener("load", function () {
     inp.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
-  function alanButonlariniGuncelle() {
-    var btns = pop.querySelectorAll(".pg-alan");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle("active", btns[i].getAttribute("data-alan") === aktifAlan);
+  function sekmeleriGuncelle() {
+    var tabs = pop.querySelectorAll(".pg-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle("active", tabs[i].getAttribute("data-sinav") === aktifSinav);
     }
   }
 
   function renderListe() {
-    alanButonlariniGuncelle();
-    var mufredat = alanListesiGetir(aktifAlan);
+    sekmeleriGuncelle();
+    var alan = sayfaAlaniniBul();
+    var mufredat = aktifSinav === "AYT" ? aytListesiGetir(alan) : TYT_MUFREDAT;
     var dersler = Object.keys(mufredat);
     listeEl.innerHTML = "";
+
     dersler.forEach(function (ders) {
       var acik = aktifAcikDers === ders;
       var dBtn = document.createElement("button");
@@ -903,7 +920,7 @@ window.addEventListener("load", function () {
   }
 
   function acPop() {
-    aktifAlan = sayfaAlaniniBul();
+    aktifSinav = "TYT";
     aktifAcikDers = "";
     renderListe();
     pop.classList.add("open");
@@ -914,11 +931,11 @@ window.addEventListener("load", function () {
     pop.classList.remove("open");
   }
 
-  pop.querySelectorAll(".pg-alan").forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
+  pop.querySelectorAll(".pg-tab").forEach(function (tab) {
+    tab.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      aktifAlan = btn.getAttribute("data-alan");
+      aktifSinav = tab.getAttribute("data-sinav");
       aktifAcikDers = "";
       renderListe();
     });
@@ -954,5 +971,9 @@ window.addEventListener("load", function () {
   new MutationObserver(baglaInput).observe(document.body, { childList: true, subtree: true });
 });
 </script>
+
+
+
+  
 </body>
 </html>
