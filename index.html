@@ -236,8 +236,7 @@ $('#au').onclick=async()=>{yeni=profil();if(!yeni)return;if($('#ap').value.lengt
 $('#as').onclick=()=>dene(async()=>{await au.sendPasswordResetEmail($('#ae').value.trim());de('Sıfırlama e-postası gönderildi.')});
 au.onAuthStateChanged(async u=>{if(!u){g.style.display='';de('');return}
 try{const r=firebase.firestore().doc('users/'+u.uid),n=await r.get();let uz=null;if(n.exists){try{uz=JSON.parse(n.data().v||'null')}catch(e){uz=null}}
-if(d.uid!==u.uid||(uz&&uz.z>(d.z||0))){const y=Object.assign(uz||(d.uid?{}:d),yeni||{});y.uid=u.uid;if(!uz)await r.set(paket(y));localStorage.yks=JSON.stringify(y);location.reload();return}
-ref=r;save();if(ADMIN&&u.uid===ADMIN)window.yonet=yonet;g.remove();
+if(d.uid!==u.uid||(uz&&uz.z>(d.z||0))){const y=Object.assign({},uz||(d.uid?{}:d),yeni||{});y.uid=u.uid;y.ad=y.ad||y.isim||u.displayName||d.ad||'';y.lv=y.lv||(uz&&uz.lv)||(d&&d.lv)||'';if(!uz)await r.set(paket(y));Object.assign(d,y);localStorage.yks=JSON.stringify(y);location.reload();return;}ref=r;save();if(ADMIN&&u.uid===ADMIN)window.yonet=yonet;g.remove();
 const c=document.createElement('button');c.textContent='Çıkış yap';c.onclick=async()=>{clearTimeout(bek);try{await ref.set(paket(d))}catch(e){return}ref=null;await au.signOut();localStorage.removeItem('yks');location.reload()};window.cikis=c.onclick}catch(e){de('Veriler alınamadı. Sayfayı yenile.')}})}
 if(d.lv){const bugun=new Date().toISOString().slice(0,10);if(localStorage.hosgeldin===bugun){$('#in')?.remove()}else{$('#sf').previousElementSibling.remove();$('#sf').innerHTML='';const b=document.createElement('button');b.textContent='Başla';b.onclick=()=>{localStorage.hosgeldin=bugun;$('#in').remove()};$('#sf').append(b)}}
 const tema=()=>{if(d.th)document.documentElement.dataset.theme=d.th;else delete document.documentElement.dataset.theme};tema();
