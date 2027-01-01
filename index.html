@@ -576,20 +576,28 @@ draw();
       if (_progDrawCalisiyor) return _pDraw.apply(this, args);
       _progDrawCalisiyor = true;
       try { return _pDraw.apply(this, args); }
-      finally { _progDrawCalisiyor = false; try { progKutuKur(); progSecimHazirla(); kronoGuncelle(); } catch (_) {} }
+      finally { _progDrawCalisiyor = false; progBaslatGuvenli(); }
     };
   function progKutuKur(){
   if(document.querySelector('#progDers'))return;
-  const anchor=document.querySelector('#is')?.closest('.row')||document.querySelector('#view')||document.body;
+  const host=document.querySelector('#is')?.closest('.row')||document.querySelector('#view')||document.body;
   const box=document.createElement('div');
   box.id='progPanel';
+  box.style.cssText='margin:10px 0;padding:10px;border:1px solid #555;border-radius:10px';
   box.innerHTML='<div class="row"><select id="progDers" onchange="progDersDegisti()"></select><select id="progKonu" onchange="progKonuDegisti()" disabled></select></div><div class="row"><strong id="kronometreEkran">00:00:00</strong><button type="button" onclick="sureBaslat()">Başlat</button><button type="button" onclick="sureDuraklat()">Duraklat</button><button type="button" onclick="sureKaydet()">Kaydet</button><button type="button" onclick="sureSifirla()">Sıfırla</button><span id="konuToplamSure">Bu konu: seçilmedi</span></div><div id="progUyari"></div>';
-  anchor.after(box);
+  host.appendChild(box);
 }
-progKutuKur();
+function progBaslatGuvenli(){
+  try{progKutuKur();}catch(e){console.error('progKutuKur:',e);}
+  try{if(typeof progSecimHazirla==='function')progSecimHazirla();}catch(e){console.error('progSecimHazirla:',e);}
+  try{if(typeof kronoGuncelle==='function')kronoGuncelle();}catch(e){console.error('kronoGuncelle:',e);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',progBaslatGuvenli,{once:true});
+}else{
+  progBaslatGuvenli();
+}
 
-  progSecimHazirla();
-  kronoGuncelle();
 } catch (e) { console.error('Prog blok hatasi:', e); }
 
   
