@@ -393,6 +393,196 @@ async function proSatinAl(plan = 'pro') {
 
 abonelikKontrolEt();
 draw();
+  try {
+  const PROG_SINIF_SIRASI = ['Mezun','12. Sınıf','11. Sınıf','10. Sınıf','9. Sınıf','TYT','AYT'];
+  let kronoInterval = null, kronoBaslangic = null, birikmisOturumSn = 0;
+  let sonSeciliDers = '', sonSeciliKonu = '', _progDrawCalisiyor = false;
+
+  window.progEsc = v => typeof esc === 'function'
+    ? esc(String(v ?? ''))
+    : String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+  window.progUyariVer = (msg, tip = 'warn') => {
+    const el = document.querySelector('#progUyari') || document.querySelector('#err');
+    if (el) { el.textContent = msg || ''; el.dataset.tip = tip; }
+  };
+
+  const progKonuList = val => Array.isArray(val)
+    ? val.map(x => String(x).trim()).filter(Boolean)
+    : (val && typeof val === 'object')
+      ? Object.keys(val).map(x => x.trim()).filter(Boolean)
+      : String(val || '').split(',').map(x => x.trim()).filter(Boolean);
+
+  function progMufredatiniTdenCek() {
+    const kaynak = (typeof T === 'object' && T) ? T : {}, harita = {}, map = new Map();
+    Object.keys(kaynak).forEach(s => {
+      const dObj = kaynak[s];
+      if (!dObj || typeof dObj !== 'object') return;
+      Object.keys(dObj).forEach(ad => {
+        const kList = progKonuList(dObj[ad]);
+        if (!kList.length) return;
+        const et = `${s} ${ad}`.replace(/\s+/g, ' ').trim();
+        const norm = et.toLocaleLowerCase('tr');
+        const hedef = map.get(norm) || et;
+        map.set(norm, hedef);
+        const set = new Set(harita[hedef] || []);
+        kList.forEach(k => set.add(k));
+        harita[hedef] = [...set];
+      });
+    });
+    return harita;
+  }
+
+  const aktifKonuAnahtari = () => {
+    const ders = document.querySelector('#progDers')?.value?.trim() || '';
+    const konu = document.querySelector('#progKonu')?.value?.trim() || '';
+    return (ders && konu) ? `${ders}::${konu}` : '';
+  };
+
+  const sureFormatla = sn => {
+    const s = Math.max(0, Math.floor(Number(sn) || 0));
+    const sa = Math.floor(s / 3600), dk = Math.floor((s % 3600) / 60), sc = s % 60;
+    return sa > 0 ? `${sa} sa ${dk} dk` : `${dk} dk ${String(sc).padStart(2, '0')} sn`;
+  };
+
+  function konuSureEtiketiniYenile() {
+    const el = document.querySelector('#konuToplamSure');
+    if (!el) return;
+    const k = aktifKonuAnahtari();
+    if (!k) { el.textContent = 'Bu konu: seçilmedi'; return; }
+    const kay = (typeof d === 'object' && d?.sure?.[k]) || 0;
+    const a = kronoBaslangic ? Math.max(0, Math.floor((Date.now() - kronoBaslangic) / 1000)) : 0;
+    el.textContent = `Bu konu: ${sureFormatla(kay + birikmisOturumSn + a)}`;
+  }
+
+  function kronoGuncelle() {
+    const a = kronoBaslangic ? Math.max(0, Math.floor((Date.now() - kronoBaslangic) / 1000)) : 0;
+    const t = birikmisOturumSn + a;
+    const el = document.querySelector('#kronometreEkran');
+    if (el) {
+      el.textContent = `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    }
+    konuSureEtiketiniYenile();
+  }
+
+  const progIsSenkronla = () => {
+    const dEl = document.querySelector('#progDers'), kEl = document.querySelector('#progKonu'), iEl = document.querySelector('#is');
+    if (iEl) iEl.value = (dEl?.value && kEl?.value) ? `${dEl.value} - ${kEl.value}` : (dEl?.value || '');
+  };
+
+  function progDersDahiliDoldur(harita, sk = '') {
+    const dSel = document.querySelector('#progDers'), kSel = document.querySelector('#progKonu');
+    const ad = dSel?.value || '';
+    if (!kSel) return;
+    const list = harita[ad] || [];
+    if (!ad || !list.length) {
+      kSel.innerHTML = '<option value="">Önce ders seç</option>';
+      kSel.disabled = true;
+      sonSeciliDers = ad; sonSeciliKonu = '';
+      return;
+    }
+    kSel.disabled = false;
+    kSel.innerHTML = '<option value="">Konu seç</option>' + list.map(k => `<option value="${progEsc(k)}">${progEsc(k)}</option>`).join('');
+    if (sk && list.includes(sk)) kSel.value = sk;
+    sonSeciliDers = ad; sonSeciliKonu = kSel.value || '';
+    progIsSenkronla();
+  }
+
+  window.progSecimHazirla = (hDers = '', hKonu = '') => {
+    const dSel = document.querySelector('#progDers'), kSel = document.querySelector('#progKonu');
+    if (!dSel || !kSel) return;
+    const harita = progMufredatiniTdenCek();
+    const keys = Object.keys(harita).sort((a, b) => {
+      const ia = PROG_SINIF_SIRASI.findIndex(x => a.toLocaleLowerCase('tr').startsWith(x.toLocaleLowerCase('tr')));
+      const ib = PROG_SINIF_SIRASI.findIndex(x => b.toLocaleLowerCase('tr').startsWith(x.toLocaleLowerCase('tr')));
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'tr');
+    });
+    if (!keys.length) {
+      dSel.innerHTML = '<option value="">Müfredat bulunamadı</option>';
+      kSel.innerHTML = '<option value="">Konu yok</option>';
+      kSel.disabled = true;
+      return;
+    }
+    const sd = hDers || dSel.value || sonSeciliDers, sk = hKonu || kSel.value || sonSeciliKonu;
+    dSel.innerHTML = '<option value="">Sınıf / Ders seç</option>' + keys.map(k => `<option value="${progEsc(k)}">${progEsc(k)}</option>`).join('');
+    if (sd && harita[sd]) { dSel.value = sd; progDersDahiliDoldur(harita, sk); }
+    else { progDersDahiliDoldur(harita, ''); }
+    konuSureEtiketiniYenile();
+  };
+
+  window.progDersDegisti = () => {
+    const dSel = document.querySelector('#progDers'), y = dSel?.value || '';
+    if ((kronoBaslangic || birikmisOturumSn > 0) && sonSeciliDers && y !== sonSeciliDers) {
+      if (!confirm('Çalışma süreniz kaydedilmedi. Sıfırlansın mı?')) { dSel.value = sonSeciliDers; return; }
+      window.sureDuraklat(); birikmisOturumSn = 0; kronoGuncelle();
+    }
+    progDersDahiliDoldur(progMufredatiniTdenCek(), '');
+    konuSureEtiketiniYenile();
+  };
+
+  window.progKonuDegisti = () => {
+    const kSel = document.querySelector('#progKonu'), y = kSel?.value || '';
+    if ((kronoBaslangic || birikmisOturumSn > 0) && sonSeciliKonu && y !== sonSeciliKonu) {
+      if (!confirm('Aktif süre sıfırlansın mı?')) { kSel.value = sonSeciliKonu; return; }
+      window.sureDuraklat(); birikmisOturumSn = 0; kronoGuncelle();
+    }
+    sonSeciliKonu = y;
+    progIsSenkronla();
+    konuSureEtiketiniYenile();
+  };
+
+  window.sureBaslat = () => {
+    if (!aktifKonuAnahtari()) { progUyariVer('Önce sınıf/ders ve konu seçin.'); return; }
+    if (kronoBaslangic) return;
+    kronoBaslangic = Date.now();
+    clearInterval(kronoInterval);
+    kronoInterval = setInterval(kronoGuncelle, 1000);
+    kronoGuncelle();
+  };
+
+  window.sureDuraklat = () => {
+    if (kronoBaslangic) {
+      birikmisOturumSn += Math.max(0, Math.floor((Date.now() - kronoBaslangic) / 1000));
+      kronoBaslangic = null;
+    }
+    clearInterval(kronoInterval); kronoInterval = null;
+    kronoGuncelle();
+  };
+
+  window.sureKaydet = () => {
+    window.sureDuraklat();
+    const k = aktifKonuAnahtari();
+    if (!k) { progUyariVer('Önce konu seçin.'); return; }
+    if (birikmisOturumSn < 1) { progUyariVer('En az 1 sn olmalı.'); return; }
+    const obj = (typeof d === 'object' && d) ? d : (window.d || (window.d = {}));
+    obj.sure = obj.sure || {};
+    obj.sure[k] = (obj.sure[k] || 0) + birikmisOturumSn;
+    const kayit = birikmisOturumSn; birikmisOturumSn = 0;
+    if (typeof save === 'function') save();
+    kronoGuncelle();
+    if (typeof draw === 'function') draw();
+    progUyariVer(`${sureFormatla(kayit)} eklendi.`, 'ok');
+  };
+
+  window.sureSifirla = () => {
+    if (!kronoBaslangic && !birikmisOturumSn) return;
+    if (!confirm('Sıfırlansın mı?')) return;
+    window.sureDuraklat(); birikmisOturumSn = 0; kronoGuncelle();
+  };
+
+  const _pDraw = typeof draw === 'function' ? draw : null;
+  if (_pDraw) {
+    draw = function(...args) {
+      if (_progDrawCalisiyor) return _pDraw.apply(this, args);
+      _progDrawCalisiyor = true;
+      try { return _pDraw.apply(this, args); }
+      finally { _progDrawCalisiyor = false; try { progSecimHazirla(); kronoGuncelle(); } catch (_) {} }
+    };
+  }
+  progSecimHazirla();
+  kronoGuncelle();
+} catch (e) { console.error('Prog blok hatasi:', e); }
+
   
 </script>
 </body></html>
