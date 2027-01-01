@@ -762,16 +762,23 @@ window.addEventListener("load", function () {
   }
 
   function sinifBul() {
-    var depo = depodanOku();
-    var raw = (depo.sinif || "").toLowerCase();
-    var txt = (document.body && document.body.innerText || "").toLowerCase();
-    if (raw.indexOf("mezun") >= 0 || /\bmezun\b/.test(txt)) return "MEZUN";
-    if (/\b12\b/.test(raw) || /12\.\s*sınıf/.test(txt)) return "12";
-    if (/\b11\b/.test(raw) || /11\.\s*sınıf/.test(txt)) return "11";
-    if (/\b10\b/.test(raw) || /10\.\s*sınıf/.test(txt)) return "10";
-    if (/\b9\b/.test(raw) || /9\.\s*sınıf/.test(txt)) return "9";
-    return "12";
-  }
+  var depo = depodanOku();
+  var raw = String(depo.sinif || "").trim().toLowerCase();
+  if (raw === "m" || raw === "mezun" || raw.indexOf("mezun") >= 0) return "MEZUN";
+  if (raw === "12" || /\b12\b/.test(raw)) return "12";
+  if (raw === "11" || /\b11\b/.test(raw)) return "11";
+  if (raw === "10" || /\b10\b/.test(raw)) return "10";
+  if (raw === "9" || /\b9\b/.test(raw)) return "9";
+
+  var txt = (document.body && document.body.innerText || "").toLowerCase();
+  if (/\bmezun\b/.test(txt)) return "MEZUN";
+  if (/12\.\s*sınıf/.test(txt)) return "12";
+  if (/11\.\s*sınıf/.test(txt)) return "11";
+  if (/10\.\s*sınıf/.test(txt)) return "10";
+  if (/9\.\s*sınıf/.test(txt)) return "9";
+  return "12";
+}
+
 
   function alanBul() {
     var depo = depodanOku();
