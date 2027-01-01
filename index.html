@@ -895,23 +895,27 @@ function aktifMufredatGetir() {
   var alan = alanBul();
   var seciliAlan = alan || "SAY";
   var tObj = (typeof T !== "undefined" && T) ? T : {};
+var tabEl = document.getElementById("pgTabs");
+var tabBtns = tabEl ? tabEl.querySelectorAll(".pg-tab") : [];
+var baslikEl = document.getElementById("pgBaslik");
+var notEl = document.getElementById("pgNot");
 
   if (sinif === "9") {
-    tabEl.style.display = "none";
+    if (tabEl) tabEl.style.display = "none";
     baslikEl.textContent = "9. Sınıf Maarif";
     notEl.textContent = "9. sınıf ortak Maarif müfredatı.";
     return safeListe(tObj["9. sınıf"], typeof MAARIF_9 !== "undefined" ? MAARIF_9 : null);
   }
   if (sinif === "10") {
-    tabEl.style.display = "none";
+    if (tabEl) tabEl.style.display = "none";
     baslikEl.textContent = "10. Sınıf Maarif";
     notEl.textContent = "10. sınıf ortak Maarif müfredatı.";
     return safeListe(tObj["10. sınıf"], typeof MAARIF_10 !== "undefined" ? MAARIF_10 : null);
   }
   if (sinif === "11") {
-    tabEl.style.display = "grid";
-    tabBtns[0].textContent = "Maarif 11";
-    tabBtns[1].textContent = "AYT (Maarif)";
+    if (tabEl) tabEl.style.display = "grid";
+    if (tabBtns[0]) tabBtns[0].textContent = "Maarif 11";
+if (tabBtns[1]) tabBtns[1].textContent = "AYT (Maarif)";
     if (!alan) {
       baslikEl.textContent = "11. Sınıf · Alan Seçimi Gerekli";
       notEl.textContent = "Alan seçilene kadar varsayılan Maarif 11 listesi gösterilir.";
