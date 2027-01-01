@@ -948,9 +948,9 @@ if (tabBtns[1]) tabBtns[1].textContent = "AYT (Maarif)";
   }
 
   // 12. sınıf ve Mezun: TYT / AYT sekmeleri aktif, içerik T'den
-  tabEl.style.display = "grid";
-  tabBtns[0].textContent = "TYT";
-  tabBtns[1].textContent = "AYT";
+ if (tabEl) tabEl.style.display = "grid";
+if (tabBtns[0]) tabBtns[0].textContent = "TYT";
+if (tabBtns[1]) tabBtns[1].textContent = "AYT";
   baslikEl.textContent = (sinif === "MEZUN" ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
   if (aktifSekme === "AYT") {
     notEl.textContent = "AYT konuları (" + seciliAlan + ")";
