@@ -1015,19 +1015,27 @@ function aktifMufredatGetir() {
       renderListe();
     });
   });
+function baglaInput() {
+  var inp = typeof bulCalismaInputu === "function" ? bulCalismaInputu() : null;
+  if (!inp || inp.dataset.progBound) return;
+  inp.dataset.progBound = "1";
 
-  function baglaInput() {
-    var inp = bulCalismaInputu();
-    if (!inp || inp.dataset.progBound) return;
-    inp.dataset.progBound = "1";
-    inp.addEventListener("click", function (e) {
-      e.stopPropagation();
-      aktifSekme = "PRIMARY";
-      aktifAcikDers = "";
+  var acPop = function (e) {
+    if (e) e.stopPropagation();
+    aktifSekme = "PRIMARY";
+    aktifAcikDers = "";
+    try {
       renderListe();
-      pop.classList.add("open");
-    });
-  }
+    } catch (err) {
+      console.error("renderListe hata:", err);
+    }
+    if (pop) pop.classList.add("open");
+  };
+
+  inp.addEventListener("click", acPop);
+}
+
+  
 
   pop.addEventListener("click", function (e) { e.stopPropagation(); });
   document.getElementById("pgKapat").addEventListener("click", function (e) {
