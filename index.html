@@ -622,13 +622,185 @@ window.addEventListener("load", function () {
   var oldPop = document.getElementById("progPickerPop");
   if (oldPop) oldPop.remove();
 
-  var MUFREDAT = {
-    "TYT Matematik": ["Temel Kavramlar", "Problemler", "Fonksiyonlar", "Geometri"],
-    "TYT Türkçe": ["Paragraf", "Dil Bilgisi"],
-    "TYT Fen": ["Fizik", "Kimya", "Biyoloji"],
-    "AYT Matematik": ["Limit", "Türev", "İntegral", "Trigonometri"],
-    "AYT Fizik": ["Elektrik", "Manyetizma", "Modern Fizik"]
+  var TYT_MUFREDAT = {
+    "TYT Türkçe": [
+      "Sözcükte Anlam", "Cümlede Anlam", "Paragraf", "Ses Bilgisi", "Yazım Kuralları",
+      "Noktalama İşaretleri", "Sözcük Türleri", "Fiiller", "Sözcük Yapısı",
+      "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozukluğu"
+    ],
+    "TYT Matematik": [
+      "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "Bölünebilme Kuralları",
+      "Asal Çarpanlar, EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler",
+      "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma",
+      "Oran - Orantı", "Denklem Çözme", "Problemler", "Kümeler", "Mantık",
+      "Fonksiyonlar", "Polinomlar", "İkinci Dereceden Denklemler",
+      "Permütasyon, Kombinasyon, Olasılık", "Veri, Sayma, İstatistik"
+    ],
+    "TYT Geometri": [
+      "Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "İkizkenar ve Eşkenar Üçgen",
+      "Üçgende Alan", "Açıortay ve Kenarortay", "Üçgende Benzerlik", "Üçgende Merkezler",
+      "Çokgenler", "Dörtgenler", "Yamuk, Paralelkenar, Eşkenar Dörtgen, Dikdörtgen, Kare",
+      "Çember ve Daire", "Analitik Geometri", "Katı Cisimler"
+    ],
+    "TYT Fizik": [
+      "Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet",
+      "İş, Güç ve Enerji", "Isı ve Sıcaklık", "Elektrostatik",
+      "Elektrik ve Manyetizma", "Basınç ve Kaldırma Kuvveti", "Dalgalar", "Optik"
+    ],
+    "TYT Kimya": [
+      "Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler",
+      "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları",
+      "Mol Kavramı ve Kimyasal Hesaplamalar", "Kimyasal Tepkimeler ve Enerji",
+      "Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"
+    ],
+    "TYT Biyoloji": [
+      "Canlıların Ortak Özellikleri", "Canlıların Temel Bileşenleri", "Hücre ve Organelleri",
+      "Hücre Zarından Madde Geçişi", "Canlıların Sınıflandırılması", "Hücre Bölünmeleri",
+      "Üreme Çeşitleri", "Kalıtım", "Ekosistem Ekolojisi", "Güncel Çevre Sorunları"
+    ],
+    "TYT Tarih": [
+      "Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Orta Çağ'da Dünya",
+      "İlk ve Orta Çağlarda Türk Dünyası", "İslam Medeniyetinin Doğuşu",
+      "Türklerin İslamiyeti Kabulü ve İlk Türk İslam Devletleri",
+      "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi",
+      "Beylikten Devlete Osmanlı Siyaseti", "Devletleşme Sürecinde Savaşçılar ve Askerler",
+      "Beylikten Devlete Osmanlı Medeniyeti", "Dünya Gücü Osmanlı",
+      "Sultan ve Osmanlı Merkez Teşkilatı", "Klasik Çağda Toplum Düzeni",
+      "Değişen Dünya Dengeleri Karşısında Osmanlı", "Değişim Çağında Avrupa ve Osmanlı",
+      "Uluslararası İlişkilerde Denge Stratejisi", "XX. Yüzyıl Başlarında Osmanlı ve Dünya",
+      "Birinci Dünya Savaşı", "Mondros, İşgaller ve Cemiyetler", "Kurtuluş Savaşı Hazırlık",
+      "Kurtuluş Savaşı Muharebeler", "Atatürk İlkeleri ve İnkılapları",
+      "Türk Dış Politikası"
+    ],
+    "TYT Coğrafya": [
+      "Doğa ve İnsan", "Dünyanın Şekli ve Hareketleri", "Coğrafi Konum",
+      "Harita Bilgisi", "İklim Bilgisi", "Yer'in Şekillenmesi",
+      "İç ve Dış Kuvvetler", "Doğal Afetler", "Nüfus ve Yerleşme",
+      "Türkiye'de Nüfus ve Yerleşme", "Bölgeler", "Ulaşım ve Ticaret",
+      "Çevre ve Toplum"
+    ],
+    "TYT Felsefe": [
+      "Felsefeyi Tanımak", "Bilgi Felsefesi", "Bilim Felsefesi",
+      "Varlık Felsefesi", "Ahlak Felsefesi", "Sanat Felsefesi",
+      "Din Felsefesi", "Siyaset Felsefesi"
+    ],
+    "TYT Din Kültürü": [
+      "Bilgi ve İnanç", "İslam ve İbadet", "Ahlak ve Değerler",
+      "Allah İnsan İlişkisi", "Hz. Muhammed (s.a.v.)", "Vahiy ve Akıl",
+      "İslam Düşüncesinde Yorumlar", "Felsefe ve Din", "İslam ve Bilim",
+      "Anadolu'da İslam", "İslam ve Sanat", "Güncel Dini Meseleler"
+    ]
   };
+
+  var AYT_SAY = {
+    "AYT Matematik": [
+      "Polinomlar", "İkinci Dereceden Denklemler", "Karmaşık Sayılar", "Parabol",
+      "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler",
+      "Limit ve Süreklilik", "Türev", "İntegral"
+    ],
+    "AYT Geometri": [
+      "Doğrunun Analitiği", "Çemberin Analitiği", "Dönüşüm Geometrisi",
+      "Uzay Geometri", "Konikler"
+    ],
+    "AYT Fizik": [
+      "Vektörler", "Bağıl Hareket", "Newton'un Hareket Yasaları", "Bir Boyutta Sabit İvmeli Hareket",
+      "Atışlar", "İş, Güç ve Enerji", "İtme ve Momentum", "Tork ve Denge",
+      "Kütle Merkezi", "Basit Makineler", "Elektriksel Kuvvet ve Alan",
+      "Elektriksel Potansiyel", "Düzgün Elektrik Alan ve Sığaçlar",
+      "Manyetizma ve Elektromanyetik İndükleme", "Alternatif Akım",
+      "Transformatörler", "Çembersel Hareket", "Dönme ve Yuvarlanma Hareketi",
+      "Açısal Momentum", "Kütle Çekim ve Kepler Kanunları",
+      "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom Fiziğine Giriş ve Radyoaktivite",
+      "Modern Fizik", "Modern Fiziğin Teknolojideki Uygulamaları"
+    ],
+    "AYT Kimya": [
+      "Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük",
+      "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız",
+      "Kimyasal Tepkimelerde Denge", "Asit-Baz Dengesi",
+      "Çözünürlük Dengesi", "Kimya ve Elektrik", "Karbon Kimyasına Giriş",
+      "Organik Bileşikler", "Enerji Kaynakları ve Bilimsel Gelişmeler"
+    ],
+    "AYT Biyoloji": [
+      "Sinir Sistemi", "Endokrin Sistem ve Homeostasi", "Duyu Organları",
+      "Destek ve Hareket Sistemi", "Sindirim Sistemi", "Dolaşım ve Bağışıklık Sistemi",
+      "Solunum Sistemi", "Üriner Sistem", "Üreme Sistemi ve Embriyonik Gelişim",
+      "Genden Proteine", "Canlılarda Enerji Dönüşümleri",
+      "Bitki Biyolojisi", "Canlılar ve Çevre"
+    ]
+  };
+
+  var AYT_EA = {
+    "AYT Matematik": AYT_SAY["AYT Matematik"],
+    "AYT Geometri": AYT_SAY["AYT Geometri"],
+    "AYT Türk Dili ve Edebiyatı": [
+      "Güzel Sanatlar ve Edebiyat", "Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
+      "Söz Sanatları", "Olay Çevresinde Oluşan Edebi Metinler",
+      "Öğretici Metinler", "Tarihi Süreç İçinde Türk Edebiyatı",
+      "İslamiyet Öncesi Türk Edebiyatı", "Geçiş Dönemi Ürünleri",
+      "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı",
+      "Servet-i Fünun Edebiyatı", "Fecr-i Ati Edebiyatı",
+      "Milli Edebiyat", "Cumhuriyet Dönemi Türk Edebiyatı",
+      "Edebi Akımlar", "Dünya Edebiyatı"
+    ],
+    "AYT Tarih-1": [
+      "Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Türklerin İslamiyeti Kabulü",
+      "Osmanlı Kültür ve Medeniyeti", "XX. Yüzyılda Osmanlı Devleti",
+      "Milli Mücadele", "Atatürkçülük ve Türk İnkılabı",
+      "İki Savaş Arasındaki Dönem", "İkinci Dünya Savaşı",
+      "Soğuk Savaş ve Sonrası"
+    ],
+    "AYT Coğrafya-1": [
+      "Ekosistem ve Madde Döngüleri", "Nüfus Politikaları",
+      "Türkiye'de Ekonomi", "Türkiye'nin İşlevsel Bölgeleri",
+      "Küresel Ortam: Bölgeler ve Ülkeler", "Çevre ve Toplum"
+    ]
+  };
+
+  var AYT_SOZ = {
+    "AYT Türk Dili ve Edebiyatı": AYT_EA["AYT Türk Dili ve Edebiyatı"],
+    "AYT Tarih-1": AYT_EA["AYT Tarih-1"],
+    "AYT Coğrafya-1": AYT_EA["AYT Coğrafya-1"],
+    "AYT Tarih-2": [
+      "Tarih ve Zaman", "İlk ve Orta Çağlarda Türk Dünyası",
+      "İslam Medeniyetinin Doğuşu", "Osmanlı Devleti'nde Kurumlar ve Toplum",
+      "Değişen Dünya Dengeleri Karşısında Osmanlı",
+      "XX. Yüzyılda Osmanlı ve Dünya", "Kurtuluş Savaşı ve Atatürk İlkeleri",
+      "Soğuk Savaş Dönemi", "Yumuşama ve Küreselleşme"
+    ],
+    "AYT Coğrafya-2": [
+      "Doğa ve İnsan", "Beşeri Sistemler", "Mekansal Çözümlemeler",
+      "Küresel Ortam: Bölgeler ve Ülkeler", "Çevre ve Toplum",
+      "Türkiye'nin Ekonomik Coğrafyası"
+    ],
+    "AYT Felsefe Grubu": [
+      "Mantık: Klasik Mantık", "Mantık: Sembolik Mantık",
+      "Psikoloji: Bilim ve Temel Süreçler", "Psikoloji: Öğrenme, Bellek, Düşünme",
+      "Psikoloji: Ruh Sağlığı", "Sosyoloji: Birey ve Toplum",
+      "Sosyoloji: Toplumsal Yapı ve Değişme", "Sosyoloji: Kurumlar"
+    ],
+    "AYT Din Kültürü": TYT_MUFREDAT["TYT Din Kültürü"]
+  };
+
+  var AYT_DIL = {
+    "YDT Okuma ve Anlama": ["Paragraf", "Cümle Tamamlama", "Çeviri", "Anlamca En Yakın Cümle", "Diyalog Tamamlama", "Durum Soruları"],
+    "YDT Dil Bilgisi": ["Tenses", "Modals", "Passive & Causative", "Conditionals & Wish", "Relative Clauses", "Noun Clauses", "Gerunds & Infinitives", "Conjunctions & Transitions", "Prepositions", "Vocabulary & Phrasal Verbs"]
+  };
+
+  function alanListesiGetir(alan) {
+    var out = {};
+    Object.keys(TYT_MUFREDAT).forEach(function (k) { out[k] = TYT_MUFREDAT[k]; });
+    var ayt = alan === "EA" ? AYT_EA : alan === "SÖZ" ? AYT_SOZ : alan === "DİL" ? AYT_DIL : AYT_SAY;
+    Object.keys(ayt).forEach(function (k) { out[k] = ayt[k]; });
+    return out;
+  }
+
+  function sayfaAlaniniBul() {
+    var txt = (document.body && document.body.innerText || "").toUpperCase();
+    if (txt.indexOf("· SÖZ") >= 0 || txt.indexOf("SÖZEL") >= 0) return "SÖZ";
+    if (txt.indexOf("· EA") >= 0 || txt.indexOf("EŞİT AĞIRLIK") >= 0) return "EA";
+    if (txt.indexOf("· DİL") >= 0 || txt.indexOf("YDT") >= 0) return "DİL";
+    return "SAY";
+  }
 
   function bulCalismaInputu() {
     var inputs = document.querySelectorAll("input, textarea");
@@ -643,11 +815,14 @@ window.addEventListener("load", function () {
 
   var style = document.createElement("style");
   style.textContent = [
-    "#progPickerPop{position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);max-height:70vh;overflow:auto;z-index:100000;background:#140d2b;border:1px solid rgba(129,114,255,.45);border-radius:20px;padding:14px;color:#f5f3ff;box-shadow:0 20px 50px rgba(0,0,0,.7);display:none}",
+    "#progPickerPop{position:fixed;left:12px;right:12px;top:50%;transform:translateY(-50%);max-height:76vh;overflow:auto;z-index:100000;background:#140d2b;border:1px solid rgba(129,114,255,.45);border-radius:20px;padding:14px;color:#f5f3ff;box-shadow:0 20px 50px rgba(0,0,0,.75);display:none}",
     "#progPickerPop.open{display:block}",
-    "#progPickerPop .pg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px}",
+    "#progPickerPop .pg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:14px;position:sticky;top:0;background:#140d2b;padding-bottom:8px;z-index:2}",
     "#progPickerPop .pg-close{background:#271a4d;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer}",
-    "#progPickerPop .pg-ders{width:100%;text-align:left;background:#1e143a;color:#fff;border:1px solid rgba(140,125,255,.28);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px;font-weight:600;cursor:pointer}",
+    "#progPickerPop .pg-alanlar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}",
+    "#progPickerPop .pg-alan{background:#1e143a;color:#ddd6fe;border:1px solid rgba(140,125,255,.25);border-radius:10px;padding:7px 4px;font-size:12px;font-weight:700;cursor:pointer}",
+    "#progPickerPop .pg-alan.active{background:#6d5dfc;color:#fff;border-color:#a5b4fc}",
+    "#progPickerPop .pg-ders{width:100%;text-align:left;background:#1e143a;color:#fff;border:1px solid rgba(140,125,255,.28);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}",
     "#progPickerPop .pg-ders.active{background:#6d5dfc;border-color:#8b7dff}",
     "#progPickerPop .pg-konular{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}",
     "#progPickerPop .pg-konu{background:#271a4d;color:#e9d5ff;border:1px solid rgba(140,125,255,.25);border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}"
@@ -656,11 +831,20 @@ window.addEventListener("load", function () {
 
   var pop = document.createElement("div");
   pop.id = "progPickerPop";
-  pop.innerHTML = '<div class="pg-head"><span>Ders ve Konu Seç</span><button type="button" class="pg-close" id="pgKapat">Kapat</button></div><div id="pgListe"></div>';
+  pop.innerHTML =
+    '<div class="pg-head"><span>Ders ve Konu Seç</span><button type="button" class="pg-close" id="pgKapat">Kapat</button></div>' +
+    '<div class="pg-alanlar" id="pgAlanlar">' +
+      '<button type="button" class="pg-alan" data-alan="SAY">SAY</button>' +
+      '<button type="button" class="pg-alan" data-alan="EA">EA</button>' +
+      '<button type="button" class="pg-alan" data-alan="SÖZ">SÖZ</button>' +
+      '<button type="button" class="pg-alan" data-alan="DİL">DİL</button>' +
+    '</div>' +
+    '<div id="pgListe"></div>';
   document.body.appendChild(pop);
 
   var listeEl = document.getElementById("pgListe");
-  var aktifAcikDers = Object.keys(MUFREDAT)[0];
+  var aktifAlan = sayfaAlaniniBul();
+  var aktifAcikDers = "";
 
   function inputaYaz(val) {
     var inp = bulCalismaInputu();
@@ -670,30 +854,45 @@ window.addEventListener("load", function () {
     inp.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  function alanButonlariniGuncelle() {
+    var btns = pop.querySelectorAll(".pg-alan");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-alan") === aktifAlan);
+    }
+  }
+
   function renderListe() {
-    var dersler = Object.keys(MUFREDAT);
+    alanButonlariniGuncelle();
+    var mufredat = alanListesiGetir(aktifAlan);
+    var dersler = Object.keys(mufredat);
     listeEl.innerHTML = "";
     dersler.forEach(function (ders) {
+      var acik = aktifAcikDers === ders;
       var dBtn = document.createElement("button");
       dBtn.type = "button";
-      dBtn.className = "pg-ders" + (aktifAcikDers === ders ? " active" : "");
-      dBtn.textContent = ders;
-      dBtn.addEventListener("click", function () {
-        aktifAcikDers = aktifAcikDers === ders ? "" : ders;
+      dBtn.className = "pg-ders" + (acik ? " active" : "");
+      dBtn.innerHTML = "<span>" + ders + "</span><span>" + (acik ? "−" : "+") + "</span>";
+      dBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        aktifAcikDers = acik ? "" : ders;
         renderListe();
       });
       listeEl.appendChild(dBtn);
 
-      if (aktifAcikDers === ders) {
+      if (acik) {
         var kWrap = document.createElement("div");
         kWrap.className = "pg-konular";
-        (MUFREDAT[ders] || []).forEach(function (konu) {
+        (mufredat[ders] || []).forEach(function (konu) {
           var kBtn = document.createElement("button");
           kBtn.type = "button";
           kBtn.className = "pg-konu";
           kBtn.textContent = konu;
-          kBtn.addEventListener("click", function () {
+          kBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
             inputaYaz(ders + " - " + konu);
+            aktifAcikDers = "";
             pop.classList.remove("open");
           });
           kWrap.appendChild(kBtn);
@@ -703,33 +902,57 @@ window.addEventListener("load", function () {
     });
   }
 
+  function acPop() {
+    aktifAlan = sayfaAlaniniBul();
+    aktifAcikDers = "";
+    renderListe();
+    pop.classList.add("open");
+  }
+
+  function kapatPop() {
+    aktifAcikDers = "";
+    pop.classList.remove("open");
+  }
+
+  pop.querySelectorAll(".pg-alan").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      aktifAlan = btn.getAttribute("data-alan");
+      aktifAcikDers = "";
+      renderListe();
+    });
+  });
+
   function baglaInput() {
     var inp = bulCalismaInputu();
     if (!inp || inp.dataset.progBound) return;
     inp.dataset.progBound = "1";
-    inp.addEventListener("click", function () {
-      renderListe();
-      pop.classList.add("open");
+    inp.addEventListener("click", function (e) {
+      e.stopPropagation();
+      acPop();
     });
   }
 
-  document.getElementById("pgKapat").addEventListener("click", function () {
-    pop.classList.remove("open");
+  pop.addEventListener("click", function (e) {
+    e.stopPropagation();
+  });
+
+  document.getElementById("pgKapat").addEventListener("click", function (e) {
+    e.stopPropagation();
+    kapatPop();
   });
 
   document.addEventListener("click", function (e) {
     var inp = bulCalismaInputu();
     if (!pop.contains(e.target) && e.target !== inp) {
-      pop.classList.remove("open");
+      kapatPop();
     }
   });
 
   baglaInput();
   new MutationObserver(baglaInput).observe(document.body, { childList: true, subtree: true });
-  renderListe();
 });
 </script>
-
-
 </body>
 </html>
