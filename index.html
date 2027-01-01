@@ -622,201 +622,190 @@ window.addEventListener("load", function () {
   var oldPop = document.getElementById("progPickerPop");
   if (oldPop) oldPop.remove();
 
-  var TYT_MUFREDAT = {
-    "TYT Türkçe": [
-      "Sözcükte Anlam", "Cümlede Anlam", "Paragraf", "Ses Bilgisi", "Yazım Kuralları",
-      "Noktalama İşaretleri", "Sözcük Türleri", "Fiiller", "Sözcük Yapısı",
-      "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozukluğu"
-    ],
-    "TYT Matematik": [
-      "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "Bölünebilme Kuralları",
-      "Asal Çarpanlar, EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler",
-      "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma",
-      "Oran - Orantı", "Denklem Çözme", "Problemler", "Kümeler", "Mantık",
-      "Fonksiyonlar", "Polinomlar", "İkinci Dereceden Denklemler",
-      "Permütasyon, Kombinasyon, Olasılık", "Veri, Sayma, İstatistik"
-    ],
-    "TYT Geometri": [
-      "Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "İkizkenar ve Eşkenar Üçgen",
-      "Üçgende Alan", "Açıortay ve Kenarortay", "Üçgende Benzerlik", "Üçgende Merkezler",
-      "Çokgenler", "Dörtgenler", "Yamuk, Paralelkenar, Eşkenar Dörtgen, Dikdörtgen, Kare",
-      "Çember ve Daire", "Analitik Geometri", "Katı Cisimler"
-    ],
-    "TYT Fizik": [
-      "Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet",
-      "İş, Güç ve Enerji", "Isı ve Sıcaklık", "Elektrostatik",
-      "Elektrik ve Manyetizma", "Basınç ve Kaldırma Kuvveti", "Dalgalar", "Optik"
-    ],
-    "TYT Kimya": [
-      "Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler",
-      "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları",
-      "Mol Kavramı ve Kimyasal Hesaplamalar", "Kimyasal Tepkimeler ve Enerji",
-      "Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"
-    ],
-    "TYT Biyoloji": [
-      "Canlıların Ortak Özellikleri", "Canlıların Temel Bileşenleri", "Hücre ve Organelleri",
-      "Hücre Zarından Madde Geçişi", "Canlıların Sınıflandırılması", "Hücre Bölünmeleri",
-      "Üreme Çeşitleri", "Kalıtım", "Ekosistem Ekolojisi", "Güncel Çevre Sorunları"
-    ],
-    "TYT Tarih": [
-      "Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Orta Çağ'da Dünya",
-      "İlk ve Orta Çağlarda Türk Dünyası", "İslam Medeniyetinin Doğuşu",
-      "Türklerin İslamiyeti Kabulü ve İlk Türk İslam Devletleri",
-      "Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi",
-      "Beylikten Devlete Osmanlı Siyaseti", "Devletleşme Sürecinde Savaşçılar ve Askerler",
-      "Beylikten Devlete Osmanlı Medeniyeti", "Dünya Gücü Osmanlı",
-      "Sultan ve Osmanlı Merkez Teşkilatı", "Klasik Çağda Toplum Düzeni",
-      "Değişen Dünya Dengeleri Karşısında Osmanlı", "Değişim Çağında Avrupa ve Osmanlı",
-      "Uluslararası İlişkilerde Denge Stratejisi", "XX. Yüzyıl Başlarında Osmanlı ve Dünya",
-      "Birinci Dünya Savaşı", "Mondros, İşgaller ve Cemiyetler", "Kurtuluş Savaşı Hazırlık",
-      "Kurtuluş Savaşı Muharebeler", "Atatürk İlkeleri ve İnkılapları",
-      "Türk Dış Politikası"
-    ],
-    "TYT Coğrafya": [
-      "Doğa ve İnsan", "Dünyanın Şekli ve Hareketleri", "Coğrafi Konum",
-      "Harita Bilgisi", "İklim Bilgisi", "Yer'in Şekillenmesi",
-      "İç ve Dış Kuvvetler", "Doğal Afetler", "Nüfus ve Yerleşme",
-      "Türkiye'de Nüfus ve Yerleşme", "Bölgeler", "Ulaşım ve Ticaret",
-      "Çevre ve Toplum"
-    ],
-    "TYT Felsefe": [
-      "Felsefeyi Tanımak", "Bilgi Felsefesi", "Bilim Felsefesi",
-      "Varlık Felsefesi", "Ahlak Felsefesi", "Sanat Felsefesi",
-      "Din Felsefesi", "Siyaset Felsefesi"
-    ],
-    "TYT Din Kültürü": [
-      "Bilgi ve İnanç", "İslam ve İbadet", "Ahlak ve Değerler",
-      "Allah İnsan İlişkisi", "Hz. Muhammed (s.a.v.)", "Vahiy ve Akıl",
-      "İslam Düşüncesinde Yorumlar", "Felsefe ve Din", "İslam ve Bilim",
-      "Anadolu'da İslam", "İslam ve Sanat", "Güncel Dini Meseleler"
-    ]
+  var MAARIF_9 = {
+    "9. Sınıf Türk Dili ve Edebiyatı": ["Sözün İnceliği", "Anlam Arayışı", "Dil Zenginliğimiz", "Metin Tahlili"],
+    "9. Sınıf Matematik": ["Mantık", "Kümeler", "Denklemler ve Eşitsizlikler", "Üçgenler", "Veri"],
+    "9. Sınıf Fizik": ["Fizik Bilimi ve Kariyer Keşfi", "Kuvvet ve Hareket", "Akışkanlar", "Enerji"],
+    "9. Sınıf Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Etkileşimler", "Çevre Kimyası"],
+    "9. Sınıf Biyoloji": ["Yaşam Bilimi: Biyoloji", "Hücreler", "Biyoçeşitlilik"],
+    "9. Sınıf Tarih": ["Geçmişten Geleceğe Tarih", "Eski Çağ Medeniyetleri", "İslam Medeniyeti"],
+    "9. Sınıf Coğrafya": ["Coğrafyanın Doğası", "Harita ve Konum", "İklim ve Doğal Sistemler", "Beşeri Sistemler"]
   };
 
-  var AYT_MAT_GEO = {
-    "AYT Matematik": [
-      "Polinomlar", "İkinci Dereceden Denklemler", "Karmaşık Sayılar", "Parabol",
-      "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler",
-      "Limit ve Süreklilik", "Türev", "İntegral"
-    ],
-    "AYT Geometri": [
-      "Doğrunun Analitiği", "Çemberin Analitiği", "Dönüşüm Geometrisi",
-      "Uzay Geometri", "Konikler"
-    ]
+  var MAARIF_10 = {
+    "10. Sınıf Türk Dili ve Edebiyatı": ["Söz Sanatları", "Tarihsel Metinler", "Anlatım Biçimleri", "Dil Bilgisi Uygulamaları"],
+    "10. Sınıf Matematik": ["Sayma ve Olasılık", "Fonksiyonlar", "Polinomlar", "Dörtgenler ve Çokgenler", "Algoritma ve Veri"],
+    "10. Sınıf Fizik": ["Elektrik ve Manyetizma", "Dalgalar", "Optik", "Basınç ve Kaldırma"],
+    "10. Sınıf Kimya": ["Mol Kavramı ve Hesaplamalar", "Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"],
+    "10. Sınıf Biyoloji": ["Canlılarda Enerji Dönüşümleri", "Hücre Bölünmeleri", "Kalıtım", "Ekosistem"],
+    "10. Sınıf Tarih": ["Orta Çağ'da Dünya", "Türk Devletleri Tarihi", "Osmanlı Kuruluş ve Yükselme"],
+    "10. Sınıf Coğrafya": ["Yer'in Şekillenmesi", "Nüfus ve Yerleşme", "Ekonomik Faaliyetler", "Afetler ve Sürdürülebilirlik"]
   };
 
-  var AYT_FEN = {
-    "AYT Fizik": [
-      "Vektörler", "Bağıl Hareket", "Newton'un Hareket Yasaları", "Bir Boyutta Sabit İvmeli Hareket",
-      "Atışlar", "İş, Güç ve Enerji", "İtme ve Momentum", "Tork ve Denge",
-      "Kütle Merkezi", "Basit Makineler", "Elektriksel Kuvvet ve Alan",
-      "Elektriksel Potansiyel", "Düzgün Elektrik Alan ve Sığaçlar",
-      "Manyetizma ve Elektromanyetik İndükleme", "Alternatif Akım",
-      "Transformatörler", "Çembersel Hareket", "Dönme ve Yuvarlanma Hareketi",
-      "Açısal Momentum", "Kütle Çekim ve Kepler Kanunları",
-      "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom Fiziğine Giriş ve Radyoaktivite",
-      "Modern Fizik", "Modern Fiziğin Teknolojideki Uygulamaları"
-    ],
-    "AYT Kimya": [
-      "Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük",
-      "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız",
-      "Kimyasal Tepkimelerde Denge", "Asit-Baz Dengesi",
-      "Çözünürlük Dengesi", "Kimya ve Elektrik", "Karbon Kimyasına Giriş",
-      "Organik Bileşikler", "Enerji Kaynakları ve Bilimsel Gelişmeler"
-    ],
-    "AYT Biyoloji": [
-      "Sinir Sistemi", "Endokrin Sistem ve Homeostasi", "Duyu Organları",
-      "Destek ve Hareket Sistemi", "Sindirim Sistemi", "Dolaşım ve Bağışıklık Sistemi",
-      "Solunum Sistemi", "Üriner Sistem", "Üreme Sistemi ve Embriyonik Gelişim",
-      "Genden Proteine", "Canlılarda Enerji Dönüşümleri",
-      "Bitki Biyolojisi", "Canlılar ve Çevre"
-    ]
+  var MAARIF_11_ORTAK = {
+    "11. Sınıf Türk Dili ve Edebiyatı": ["Cumhuriyet Dönemi Metinleri", "Eleştirel Okuma", "Tiyatro ve Roman", "Dil İncelemeleri"],
+    "11. Sınıf Tarih": ["Değişen Dünya Dengeleri", "Yakın Çağ Tarihi", "Atatürk İlkeleri ve İnkılapları"],
+    "11. Sınıf Coğrafya": ["Biyoçeşitlilik ve Ekosistem", "Türkiye'nin Ekonomisi", "Küresel Ortam"]
   };
 
-  var AYT_EDEB_SOS1 = {
-    "AYT Türk Dili ve Edebiyatı": [
-      "Güzel Sanatlar ve Edebiyat", "Coşku ve Heyecanı Dile Getiren Metinler (Şiir)",
-      "Söz Sanatları", "Olay Çevresinde Oluşan Edebi Metinler",
-      "Öğretici Metinler", "Tarihi Süreç İçinde Türk Edebiyatı",
-      "İslamiyet Öncesi Türk Edebiyatı", "Geçiş Dönemi Ürünleri",
-      "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı",
-      "Servet-i Fünun Edebiyatı", "Fecr-i Ati Edebiyatı",
-      "Milli Edebiyat", "Cumhuriyet Dönemi Türk Edebiyatı",
-      "Edebi Akımlar", "Dünya Edebiyatı"
-    ],
-    "AYT Tarih-1": [
-      "Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Türklerin İslamiyeti Kabulü",
-      "Osmanlı Kültür ve Medeniyeti", "XX. Yüzyılda Osmanlı Devleti",
-      "Milli Mücadele", "Atatürkçülük ve Türk İnkılabı",
-      "İki Savaş Arasındaki Dönem", "İkinci Dünya Savaşı",
-      "Soğuk Savaş ve Sonrası"
-    ],
-    "AYT Coğrafya-1": [
-      "Ekosistem ve Madde Döngüleri", "Nüfus Politikaları",
-      "Türkiye'de Ekonomi", "Türkiye'nin İşlevsel Bölgeleri",
-      "Küresel Ortam: Bölgeler ve Ülkeler", "Çevre ve Toplum"
-    ]
+  var MAARIF_11_ALAN = {
+    SAY: {
+      "11. Sınıf Matematik": ["Trigonometri", "Analitik Geometri", "Fonksiyonlarda Uygulamalar", "Denklem ve Eşitsizlik Sistemleri"],
+      "11. Sınıf Fizik": ["Kuvvet ve Hareket", "Elektrik ve Manyetizma"],
+      "11. Sınıf Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Tepkimelerde Enerji", "Hız ve Denge"],
+      "11. Sınıf Biyoloji": ["İnsan Fizyolojisi", "Komünite ve Popülasyon Ekolojisi"]
+    },
+    EA: {
+      "11. Sınıf Matematik": ["Trigonometri", "Analitik Geometri", "Fonksiyonlarda Uygulamalar", "Denklem ve Eşitsizlik Sistemleri"],
+      "11. Sınıf Türk Dili ve Edebiyatı (İleri)": ["Tanzimat - Servet-i Fünun", "Milli Edebiyat", "Edebi Akımlar"]
+    },
+    SOZ: {
+      "11. Sınıf Türk Dili ve Edebiyatı (İleri)": ["Tanzimat - Servet-i Fünun", "Milli Edebiyat", "Edebi Akımlar"],
+      "11. Sınıf Felsefe Grubu": ["Mantık", "Psikoloji", "Sosyoloji"]
+    },
+    DIL: {
+      "11. Sınıf Yabancı Dil": ["Reading & Comprehension", "Grammar in Context", "Vocabulary & Collocations", "Translation"]
+    }
   };
 
-  var AYT_SOS2 = {
-    "AYT Tarih-2": [
-      "Tarih ve Zaman", "İlk ve Orta Çağlarda Türk Dünyası",
-      "İslam Medeniyetinin Doğuşu", "Osmanlı Devleti'nde Kurumlar ve Toplum",
-      "Değişen Dünya Dengeleri Karşısında Osmanlı",
-      "XX. Yüzyılda Osmanlı ve Dünya", "Kurtuluş Savaşı ve Atatürk İlkeleri",
-      "Soğuk Savaş Dönemi", "Yumuşama ve Küreselleşme"
-    ],
-    "AYT Coğrafya-2": [
-      "Doğa ve İnsan", "Beşeri Sistemler", "Mekansal Çözümlemeler",
-      "Küresel Ortam: Bölgeler ve Ülkeler", "Çevre ve Toplum",
-      "Türkiye'nin Ekonomik Coğrafyası"
-    ],
-    "AYT Felsefe Grubu": [
-      "Mantık: Klasik Mantık", "Mantık: Sembolik Mantık",
-      "Psikoloji: Bilim ve Temel Süreçler", "Psikoloji: Öğrenme, Bellek, Düşünme",
-      "Psikoloji: Ruh Sağlığı", "Sosyoloji: Birey ve Toplum",
-      "Sosyoloji: Toplumsal Yapı ve Değişme", "Sosyoloji: Kurumlar"
-    ],
-    "AYT Din Kültürü": TYT_MUFREDAT["TYT Din Kültürü"]
+  // 11. sınıf AYT sekmesi: Maarif uyumlu alan karşılıkları
+  var MAARIF_11_AYT_ALAN = {
+    SAY: {
+      "AYT Matematik (Maarif 11)": ["Trigonometri", "Analitik Geometri", "Fonksiyonlarda Uygulamalar", "Denklem ve Eşitsizlik Sistemleri"],
+      "AYT Fizik (Maarif 11)": ["Kuvvet ve Hareket", "Elektrik ve Manyetizma"],
+      "AYT Kimya (Maarif 11)": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Tepkimelerde Enerji", "Kimyasal Tepkimelerde Hız ve Denge"],
+      "AYT Biyoloji (Maarif 11)": ["İnsan Fizyolojisi", "Komünite ve Popülasyon Ekolojisi"]
+    },
+    EA: {
+      "AYT Matematik (Maarif 11)": ["Trigonometri", "Analitik Geometri", "Fonksiyonlarda Uygulamalar", "Denklem ve Eşitsizlik Sistemleri"],
+      "AYT Edebiyat (Maarif 11)": ["Tanzimat - Servet-i Fünun", "Milli Edebiyat", "Edebi Akımlar"],
+      "AYT Tarih-1 (Maarif 11)": ["Değişen Dünya Dengeleri", "Yakın Çağ Tarihi"],
+      "AYT Coğrafya-1 (Maarif 11)": ["Türkiye'nin Ekonomisi", "Küresel Ortam"]
+    },
+    SOZ: {
+      "AYT Edebiyat (Maarif 11)": ["Tanzimat - Servet-i Fünun", "Milli Edebiyat", "Edebi Akımlar"],
+      "AYT Tarih-1 (Maarif 11)": ["Değişen Dünya Dengeleri", "Yakın Çağ Tarihi"],
+      "AYT Coğrafya-1 (Maarif 11)": ["Türkiye'nin Ekonomisi", "Küresel Ortam"],
+      "AYT Felsefe Grubu (Maarif 11)": ["Mantık", "Psikoloji", "Sosyoloji"]
+    },
+    DIL: {
+      "YDT Okuma ve Anlama (Maarif 11)": ["Reading & Comprehension", "Inference & Paraphrase", "Translation"],
+      "YDT Dil Bilgisi (Maarif 11)": ["Grammar in Context", "Vocabulary & Collocations"]
+    }
   };
 
-  var AYT_DIL = {
-    "YDT Okuma ve Anlama": [
-      "Paragraf", "Cümle Tamamlama", "Çeviri",
-      "Anlamca En Yakın Cümle", "Diyalog Tamamlama", "Durum Soruları"
-    ],
-    "YDT Dil Bilgisi": [
-      "Tenses", "Modals", "Passive & Causative", "Conditionals & Wish",
-      "Relative Clauses", "Noun Clauses", "Gerunds & Infinitives",
-      "Conjunctions & Transitions", "Prepositions", "Vocabulary & Phrasal Verbs"
-    ]
+  // 12. sınıf ve Mezun: Eski müfredat TYT
+  var ESKI_TYT = {
+    "TYT Türkçe": ["Sözcükte Anlam", "Cümlede Anlam", "Paragraf", "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcük Türleri", "Fiiller", "Sözcük Yapısı", "Cümlenin Ögeleri", "Cümle Türleri", "Anlatım Bozukluğu"],
+    "TYT Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran - Orantı", "Denklem Çözme", "Problemler", "Kümeler", "Mantık", "Fonksiyonlar", "Polinomlar", "İkinci Dereceden Denklemler", "Permütasyon - Kombinasyon - Olasılık", "Veri - İstatistik"],
+    "TYT Geometri": ["Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "İkizkenar - Eşkenar Üçgen", "Üçgende Alan", "Benzerlik", "Çokgenler", "Dörtgenler", "Çember ve Daire", "Analitik Geometri", "Katı Cisimler"],
+    "TYT Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet", "İş, Güç ve Enerji", "Isı ve Sıcaklık", "Elektrostatik", "Elektrik ve Manyetizma", "Basınç ve Kaldırma Kuvveti", "Dalgalar", "Optik"],
+    "TYT Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları", "Mol Kavramı", "Kimyasal Tepkimeler", "Karışımlar", "Asitler, Bazlar ve Tuzlar", "Kimya Her Yerde"],
+    "TYT Biyoloji": ["Canlıların Ortak Özellikleri", "Canlıların Temel Bileşenleri", "Hücre ve Organelleri", "Hücre Zarından Madde Geçişi", "Canlıların Sınıflandırılması", "Hücre Bölünmeleri", "Kalıtım", "Ekosistem Ekolojisi", "Güncel Çevre Sorunları"],
+    "TYT Tarih": ["Tarih ve Zaman", "İnsanlığın İlk Dönemleri", "Türklerin İslamiyeti Kabulü", "Türkiye Tarihi", "Osmanlı Kuruluş - Yükselme", "Osmanlı Kültür ve Medeniyeti", "Kurtuluş Savaşı", "Atatürk İlkeleri ve İnkılapları"],
+    "TYT Coğrafya": ["Doğa ve İnsan", "Harita Bilgisi", "Dünyanın Şekli ve Hareketleri", "İklim Bilgisi", "Yer'in Şekillenmesi", "Doğal Afetler", "Nüfus ve Yerleşme", "Bölgeler ve Ulaşım"],
+    "TYT Felsefe": ["Felsefeyi Tanımak", "Bilgi Felsefesi", "Bilim Felsefesi", "Varlık Felsefesi", "Ahlak Felsefesi", "Sanat ve Din Felsefesi", "Siyaset Felsefesi"],
+    "TYT Din Kültürü": ["Bilgi ve İnanç", "İslam ve İbadet", "Ahlak ve Değerler", "Hz. Muhammed", "Vahiy ve Akıl", "İslam Düşüncesinde Yorumlar"]
   };
 
-  function sayfaAlaniniBul() {
-    var txt = (document.body && document.body.innerText || "").toUpperCase();
-    if (txt.indexOf("· SÖZ") >= 0 || txt.indexOf("SÖZEL") >= 0) return "SOZ";
-    if (txt.indexOf("· EA") >= 0 || txt.indexOf("EŞİT AĞIRLIK") >= 0) return "EA";
-    if (txt.indexOf("· DİL") >= 0 || txt.indexOf("YDT") >= 0) return "DIL";
-    return "SAY";
-  }
+  // 12. sınıf ve Mezun: Eski müfredat AYT (alana göre)
+  var ESKI_AYT_ALAN = {
+    SAY: {
+      "AYT Matematik": ["Polinomlar", "İkinci Dereceden Denklemler", "Karmaşık Sayılar", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit ve Süreklilik", "Türev", "İntegral"],
+      "AYT Geometri": ["Doğrunun Analitiği", "Çemberin Analitiği", "Dönüşüm Geometrisi", "Uzay Geometri", "Konikler"],
+      "AYT Fizik": ["Vektörler", "Bağıl Hareket", "Newton'un Hareket Yasaları", "Atışlar", "İş, Güç ve Enerji", "İtme ve Momentum", "Tork ve Denge", "Elektriksel Kuvvet ve Alan", "Sığaçlar", "Manyetizma", "Alternatif Akım", "Çembersel Hareket", "Basit Harmonik Hareket", "Dalga Mekaniği", "Atom ve Radyoaktivite", "Modern Fizik"],
+      "AYT Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Tepkimelerde Enerji", "Tepkimelerde Hız", "Kimyasal Denge", "Asit-Baz Dengesi", "Çözünürlük Dengesi", "Elektrokimya", "Organik Kimya"],
+      "AYT Biyoloji": ["Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket", "Sindirim Sistemi", "Dolaşım ve Bağışıklık", "Solunum Sistemi", "Üriner Sistem", "Üreme Sistemi", "Genden Proteine", "Canlılarda Enerji Dönüşümleri", "Bitki Biyolojisi", "Canlılar ve Çevre"]
+    },
+    EA: {
+      "AYT Matematik": ["Polinomlar", "İkinci Dereceden Denklemler", "Karmaşık Sayılar", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit ve Süreklilik", "Türev", "İntegral"],
+      "AYT Geometri": ["Doğrunun Analitiği", "Çemberin Analitiği", "Dönüşüm Geometrisi", "Uzay Geometri"],
+      "AYT Türk Dili ve Edebiyatı": ["Güzel Sanatlar ve Edebiyat", "Şiir Bilgisi", "Söz Sanatları", "İslamiyet Öncesi Türk Edebiyatı", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat ve Servet-i Fünun", "Milli Edebiyat", "Cumhuriyet Dönemi Edebiyatı"],
+      "AYT Tarih-1": ["Osmanlı Kültür ve Medeniyeti", "XX. Yüzyılda Osmanlı", "Milli Mücadele", "Atatürkçülük ve Türk İnkılabı", "Soğuk Savaş ve Sonrası"],
+      "AYT Coğrafya-1": ["Ekosistem ve Madde Döngüleri", "Nüfus Politikaları", "Türkiye'de Ekonomi", "Küresel Ortam", "Çevre ve Toplum"]
+    },
+    SOZ: {
+      "AYT Türk Dili ve Edebiyatı": ["Güzel Sanatlar ve Edebiyat", "Şiir Bilgisi", "Söz Sanatları", "İslamiyet Öncesi Türk Edebiyatı", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat ve Servet-i Fünun", "Milli Edebiyat", "Cumhuriyet Dönemi Edebiyatı"],
+      "AYT Tarih-1": ["Osmanlı Kültür ve Medeniyeti", "XX. Yüzyılda Osmanlı", "Milli Mücadele", "Atatürkçülük ve Türk İnkılabı"],
+      "AYT Coğrafya-1": ["Ekosistem ve Madde Döngüleri", "Nüfus Politikaları", "Türkiye'de Ekonomi"],
+      "AYT Tarih-2": ["Tarih ve Zaman", "İlk ve Orta Çağlarda Türk Dünyası", "Osmanlı Kurumlar ve Toplum", "Soğuk Savaş Dönemi"],
+      "AYT Coğrafya-2": ["Doğa ve İnsan", "Beşeri Sistemler", "Mekansal Çözümlemeler", "Türkiye'nin Ekonomik Coğrafyası"],
+      "AYT Felsefe Grubu": ["Mantık", "Psikoloji", "Sosyoloji"],
+      "AYT Din Kültürü": ESKI_TYT["TYT Din Kültürü"]
+    },
+    DIL: {
+      "YDT Okuma ve Anlama": ["Paragraf", "Cümle Tamamlama", "Çeviri", "Anlamca En Yakın Cümle", "Diyalog Tamamlama", "Durum Soruları"],
+      "YDT Dil Bilgisi": ["Tenses", "Modals", "Passive & Causative", "Conditionals & Wish", "Relative Clauses", "Noun Clauses", "Gerunds & Infinitives", "Conjunctions & Transitions", "Prepositions", "Vocabulary & Phrasal Verbs"]
+    }
+  };
 
-  function aytListesiGetir(alan) {
-    var out = {};
-    var ekle = function (kaynak) {
-      Object.keys(kaynak).forEach(function (k) { out[k] = kaynak[k]; });
-    };
-    if (alan === "EA") {
-      ekle(AYT_MAT_GEO);
-      ekle(AYT_EDEB_SOS1);
-    } else if (alan === "SOZ") {
-      ekle(AYT_EDEB_SOS1);
-      ekle(AYT_SOS2);
-    } else if (alan === "DIL") {
-      ekle(AYT_DIL);
-    } else {
-      ekle(AYT_MAT_GEO);
-      ekle(AYT_FEN);
+  function depodanOku() {
+    var out = { sinif: "", alan: "", ad: "" };
+    var keys = Object.keys(localStorage);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i].toLowerCase();
+      var v = localStorage.getItem(keys[i]) || "";
+      if (!v) continue;
+      if (v.charAt(0) === "{") {
+        try {
+          var obj = JSON.parse(v);
+          if (!out.sinif && (obj.sinif || obj.grade || obj.classLevel)) out.sinif = String(obj.sinif || obj.grade || obj.classLevel);
+          if (!out.alan && (obj.alan || obj.branch || obj.track)) out.alan = String(obj.alan || obj.branch || obj.track);
+          if (!out.ad && (obj.ad || obj.isim || obj.name || obj.fullName || obj.displayName)) out.ad = String(obj.ad || obj.isim || obj.name || obj.fullName || obj.displayName);
+        } catch (e) {}
+      } else {
+        if (!out.sinif && (k.indexOf("sinif") >= 0 || k.indexOf("grade") >= 0)) out.sinif = v;
+        if (!out.alan && (k.indexOf("alan") >= 0 || k.indexOf("branch") >= 0)) out.alan = v;
+        if (!out.ad && (k.indexOf("isim") >= 0 || k.indexOf("name") >= 0 || k.indexOf("user") >= 0)) out.ad = v;
+      }
     }
     return out;
+  }
+
+  function sinifBul() {
+    var depo = depodanOku();
+    var raw = (depo.sinif || "").toLowerCase();
+    var txt = (document.body && document.body.innerText || "").toLowerCase();
+    if (raw.indexOf("mezun") >= 0 || /\bmezun\b/.test(txt)) return "MEZUN";
+    if (/\b12\b/.test(raw) || /12\.\s*sınıf/.test(txt)) return "12";
+    if (/\b11\b/.test(raw) || /11\.\s*sınıf/.test(txt)) return "11";
+    if (/\b10\b/.test(raw) || /10\.\s*sınıf/.test(txt)) return "10";
+    if (/\b9\b/.test(raw) || /9\.\s*sınıf/.test(txt)) return "9";
+    return "12";
+  }
+
+  function alanBul() {
+    var depo = depodanOku();
+    var raw = (depo.alan || document.body.innerText || "").toUpperCase();
+    if (raw.indexOf("SÖZ") >= 0 || raw.indexOf("SOZ") >= 0 || raw.indexOf("SÖZEL") >= 0) return "SOZ";
+    if (raw.indexOf("EA") >= 0 || raw.indexOf("EŞİT") >= 0 || raw.indexOf("ESIT") >= 0) return "EA";
+    if (raw.indexOf("DİL") >= 0 || raw.indexOf("DIL") >= 0 || raw.indexOf("YDT") >= 0) return "DIL";
+    if (raw.indexOf("SAY") >= 0 || raw.indexOf("SAYISAL") >= 0) return "SAY";
+    return "";
+  }
+
+  function hosGeldinVeAlanYamasiniCalistir() {
+    var sinif = sinifBul();
+    var depo = depodanOku();
+
+    if (sinif === "9" || sinif === "10") {
+      document.querySelectorAll("select, [data-field='alan'], .alan-secim, .branch-select").forEach(function (el) {
+        var lbl = ((el.getAttribute("aria-label") || el.name || el.id || el.parentElement && el.parentElement.innerText || "")).toLowerCase();
+        if (lbl.indexOf("alan") >= 0 || lbl.indexOf("bölüm") >= 0 || lbl.indexOf("sayısal") >= 0) {
+          el.style.display = "none";
+        }
+      });
+    }
+
+    if (depo.ad && depo.ad.length < 60 && depo.ad.indexOf("@") < 0) {
+      document.querySelectorAll("h1, h2, h3, p, span, div").forEach(function (el) {
+        if (el.children.length > 0) return;
+        var t = (el.textContent || "").trim();
+        if (/^hoş\s*geldin[!.…]*$/i.test(t) || /^hos\s*geldin[!.…]*$/i.test(t)) {
+          el.textContent = "Hoş geldin, " + depo.ad;
+        }
+      });
+    }
   }
 
   function bulCalismaInputu() {
@@ -839,6 +828,7 @@ window.addEventListener("load", function () {
     "#progPickerPop .pg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}",
     "#progPickerPop .pg-tab{background:#1e143a;color:#ddd6fe;border:1px solid rgba(140,125,255,.28);border-radius:12px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}",
     "#progPickerPop .pg-tab.active{background:#6d5dfc;color:#fff;border-color:#a5b4fc}",
+    "#progPickerPop .pg-note{font-size:12px;color:#c4b5fd;margin-bottom:8px}",
     "#progPickerPop .pg-ders{width:100%;text-align:left;background:#1e143a;color:#fff;border:1px solid rgba(140,125,255,.28);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}",
     "#progPickerPop .pg-ders.active{background:#6d5dfc;border-color:#8b7dff}",
     "#progPickerPop .pg-konular{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}",
@@ -849,16 +839,21 @@ window.addEventListener("load", function () {
   var pop = document.createElement("div");
   pop.id = "progPickerPop";
   pop.innerHTML =
-    '<div class="pg-head"><span>Konu Seç</span><button type="button" class="pg-close" id="pgKapat">Kapat</button></div>' +
-    '<div class="pg-tabs">' +
-      '<button type="button" class="pg-tab active" data-sinav="TYT">TYT</button>' +
+    '<div class="pg-head"><span id="pgBaslik">Konu Seç</span><button type="button" class="pg-close" id="pgKapat">Kapat</button></div>' +
+    '<div class="pg-tabs" id="pgTabs">' +
+      '<button type="button" class="pg-tab active" data-sinav="PRIMARY">TYT</button>' +
       '<button type="button" class="pg-tab" data-sinav="AYT">AYT</button>' +
     '</div>' +
+    '<div class="pg-note" id="pgNot"></div>' +
     '<div id="pgListe"></div>';
   document.body.appendChild(pop);
 
   var listeEl = document.getElementById("pgListe");
-  var aktifSinav = "TYT";
+  var tabsEl = document.getElementById("pgTabs");
+  var tabBtns = tabsEl.querySelectorAll(".pg-tab");
+  var baslikEl = document.getElementById("pgBaslik");
+  var notEl = document.getElementById("pgNot");
+  var aktifSekme = "PRIMARY";
   var aktifAcikDers = "";
 
   function inputaYaz(val) {
@@ -869,19 +864,70 @@ window.addEventListener("load", function () {
     inp.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
-  function sekmeleriGuncelle() {
-    var tabs = pop.querySelectorAll(".pg-tab");
-    for (var i = 0; i < tabs.length; i++) {
-      tabs[i].classList.toggle("active", tabs[i].getAttribute("data-sinav") === aktifSinav);
+  function maarif11Getir(alan) {
+    var merged11 = {};
+    Object.keys(MAARIF_11_ORTAK).forEach(function (k) { merged11[k] = MAARIF_11_ORTAK[k]; });
+    var alan11 = MAARIF_11_ALAN[alan] || {};
+    Object.keys(alan11).forEach(function (k) { merged11[k] = alan11[k]; });
+    return merged11;
+  }
+
+  function aktifMufredatGetir() {
+    var sinif = sinifBul();
+    var alan = alanBul();
+    var seciliAlan = alan || "SAY";
+
+    if (sinif === "9") {
+      tabsEl.style.display = "none";
+      baslikEl.textContent = "9. Sınıf Maarif";
+      notEl.textContent = "9. sınıf ortak Maarif müfredatı.";
+      return MAARIF_9;
     }
+    if (sinif === "10") {
+      tabsEl.style.display = "none";
+      baslikEl.textContent = "10. Sınıf Maarif";
+      notEl.textContent = "10. sınıf ortak Maarif müfredatı.";
+      return MAARIF_10;
+    }
+    if (sinif === "11") {
+      tabsEl.style.display = "grid";
+      tabBtns[0].textContent = "Maarif 11";
+      tabBtns[1].textContent = "AYT (Maarif)";
+      if (!alan) {
+        baslikEl.textContent = "11. Sınıf · Alan Seçimi Gerekli";
+        notEl.textContent = "Alan seçilene kadar varsayılan Maarif 11 listesi gösterilir.";
+        return aktifSekme === "AYT" ? MAARIF_11_AYT_ALAN.SAY : MAARIF_11_ORTAK;
+      }
+      baslikEl.textContent = "11. Sınıf · " + alan;
+      if (aktifSekme === "AYT") {
+        notEl.textContent = "11. sınıf Maarif uyumlu AYT konuları (" + alan + ")";
+        return MAARIF_11_AYT_ALAN[alan] || MAARIF_11_AYT_ALAN.SAY;
+      }
+      notEl.textContent = "11. sınıf Maarif konuları (" + alan + ")";
+      return maarif11Getir(alan);
+    }
+
+    // 12. sınıf ve Mezun: Eski müfredat (TYT / AYT)
+    tabsEl.style.display = "grid";
+    tabBtns[0].textContent = "TYT";
+    tabBtns[1].textContent = "AYT";
+    baslikEl.textContent = (sinif === "MEZUN" ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
+    if (aktifSekme === "AYT") {
+      notEl.textContent = "Eski müfredat AYT (" + seciliAlan + ")";
+      return ESKI_AYT_ALAN[seciliAlan] || ESKI_AYT_ALAN.SAY;
+    }
+    notEl.textContent = "Eski müfredat TYT";
+    return ESKI_TYT;
   }
 
   function renderListe() {
-    sekmeleriGuncelle();
-    var alan = sayfaAlaniniBul();
-    var mufredat = aktifSinav === "AYT" ? aytListesiGetir(alan) : TYT_MUFREDAT;
+    var mufredat = aktifMufredatGetir();
     var dersler = Object.keys(mufredat);
     listeEl.innerHTML = "";
+
+    tabBtns.forEach(function (tab) {
+      tab.classList.toggle("active", tab.getAttribute("data-sinav") === aktifSekme);
+    });
 
     dersler.forEach(function (ders) {
       var acik = aktifAcikDers === ders;
@@ -919,23 +965,11 @@ window.addEventListener("load", function () {
     });
   }
 
-  function acPop() {
-    aktifSinav = "TYT";
-    aktifAcikDers = "";
-    renderListe();
-    pop.classList.add("open");
-  }
-
-  function kapatPop() {
-    aktifAcikDers = "";
-    pop.classList.remove("open");
-  }
-
-  pop.querySelectorAll(".pg-tab").forEach(function (tab) {
+  tabBtns.forEach(function (tab) {
     tab.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      aktifSinav = tab.getAttribute("data-sinav");
+      aktifSekme = tab.getAttribute("data-sinav");
       aktifAcikDers = "";
       renderListe();
     });
@@ -947,33 +981,35 @@ window.addEventListener("load", function () {
     inp.dataset.progBound = "1";
     inp.addEventListener("click", function (e) {
       e.stopPropagation();
-      acPop();
+      aktifSekme = "PRIMARY";
+      aktifAcikDers = "";
+      renderListe();
+      pop.classList.add("open");
     });
   }
 
-  pop.addEventListener("click", function (e) {
-    e.stopPropagation();
-  });
-
+  pop.addEventListener("click", function (e) { e.stopPropagation(); });
   document.getElementById("pgKapat").addEventListener("click", function (e) {
     e.stopPropagation();
-    kapatPop();
+    aktifAcikDers = "";
+    pop.classList.remove("open");
   });
-
   document.addEventListener("click", function (e) {
     var inp = bulCalismaInputu();
     if (!pop.contains(e.target) && e.target !== inp) {
-      kapatPop();
+      aktifAcikDers = "";
+      pop.classList.remove("open");
     }
   });
 
   baglaInput();
-  new MutationObserver(baglaInput).observe(document.body, { childList: true, subtree: true });
+  hosGeldinVeAlanYamasiniCalistir();
+  new MutationObserver(function () {
+    baglaInput();
+    hosGeldinVeAlanYamasiniCalistir();
+  }).observe(document.body, { childList: true, subtree: true });
 });
 </script>
-
-
-
   
 </body>
 </html>
