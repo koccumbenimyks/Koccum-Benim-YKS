@@ -888,7 +888,10 @@ function tToListe(mapObj) {
 }
 
 function aktifMufredatGetir() {
-  var sinif = sinifBul();
+  var sinifRaw = String(sinifBul() || "").trim().toUpperCase();
+  var sinif = sinifRaw.indexOf("MEZUN") >= 0
+    ? "MEZUN"
+    : (sinifRaw.match(/\d+/) ? sinifRaw.match(/\d+/)[0] : "");
   var alan = alanBul();
   var seciliAlan = alan || "SAY";
   var tObj = (typeof T !== "undefined" && T) ? T : {};
@@ -940,7 +943,7 @@ function aktifMufredatGetir() {
     );
   }
 
-  // 12. sınıf ve Mezun: TYT / AYT
+  // 12. sınıf ve Mezun: TYT / AYT sekmeleri aktif, içerik T'den
   tabEl.style.display = "grid";
   tabBtns[0].textContent = "TYT";
   tabBtns[1].textContent = "AYT";
@@ -957,8 +960,6 @@ function aktifMufredatGetir() {
   notEl.textContent = "TYT konuları";
   return safeListe(tObj.TYT, typeof ESKI_TYT !== "undefined" ? ESKI_TYT : null);
 }
-
-  
 
   function renderListe() {
     var mufredat = aktifMufredatGetir();
