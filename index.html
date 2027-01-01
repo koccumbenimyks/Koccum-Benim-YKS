@@ -614,11 +614,16 @@ window.addEventListener('load', () => {
   }, 1200);
 });
 
-} catch (e) { console.error('Prog blok hatasi:', e); }
-
-<script>
-document.body.insertAdjacentHTML('beforeend','<div id="LOAD_OK" style="position:fixed;top:6px;left:6px;z-index:999999;background:#16a34a;color:#fff;padding:4px 8px;font-size:12px">LOAD_OK</div>');
-
- 
 </script>
-</body></html>
+<script>
+window.addEventListener("load", function () {
+  if (document.getElementById("LOAD_OK")) return;
+  var el = document.createElement("div");
+  el.id = "LOAD_OK";
+  el.textContent = "LOAD_OK";
+  el.style.cssText = "position:fixed;top:6px;left:6px;z-index:2147483647;background:#16a34a;color:#fff;padding:4px 8px;font:12px sans-serif;border-radius:4px";
+  (document.body || document.documentElement).appendChild(el);
+});
+</script>
+</body>
+</html>
