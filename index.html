@@ -967,6 +967,12 @@ function aktifMufredatGetir() {
   if (!mufredat || typeof mufredat !== "object") mufredat = {};
   var dersler = Object.keys(mufredat);
 
+  if (!dersler.length) {
+    listeEl.innerHTML = '<div style="padding:10px;opacity:.8;">Liste boş (sekme: ' + aktifSekme + ')</div>';
+    return;
+  }
+
+
 
     tabBtns.forEach(function (tab) {
       tab.classList.toggle("active", tab.getAttribute("data-sinav") === aktifSekme);
@@ -1012,7 +1018,7 @@ function aktifMufredatGetir() {
     tab.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      aktifSekme = tab.getAttribute("data-sinav");
+      aktifSekme = tab.getAttribute("data-sinav") || tab.textContent.trim();
       aktifAcikDers = "";
       renderListe();
     });
