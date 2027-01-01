@@ -748,12 +748,12 @@ window.addEventListener("load", function () {
       if (v.charAt(0) === "{") {
         try {
           var obj = JSON.parse(v);
-          if (!out.sinif && (obj.sinif || obj.grade || obj.classLevel)) out.sinif = String(obj.sinif || obj.grade || obj.classLevel);
+          if (!out.sinif && (obj.sinif || obj.lv || obj.grade || obj.classLevel)) out.sinif = String(obj.sinif || obj.lv || obj.grade || obj.classLevel);
           if (!out.alan && (obj.alan || obj.branch || obj.track)) out.alan = String(obj.alan || obj.branch || obj.track);
           if (!out.ad && (obj.ad || obj.isim || obj.name || obj.fullName || obj.displayName)) out.ad = String(obj.ad || obj.isim || obj.name || obj.fullName || obj.displayName);
         } catch (e) {}
       } else {
-        if (!out.sinif && (k.indexOf("sinif") >= 0 || k.indexOf("grade") >= 0)) out.sinif = v;
+        if (!out.sinif && (k.indexOf("sinif") >= 0 || k.indexOf("grade") >= 0 || k === "lv")) out.sinif = v;
         if (!out.alan && (k.indexOf("alan") >= 0 || k.indexOf("branch") >= 0)) out.alan = v;
         if (!out.ad && (k.indexOf("isim") >= 0 || k.indexOf("name") >= 0 || k.indexOf("user") >= 0)) out.ad = v;
       }
