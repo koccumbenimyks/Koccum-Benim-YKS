@@ -889,9 +889,9 @@ function tToListe(mapObj) {
 
 function aktifMufredatGetir() {
   var sinifRaw = String(sinifBul() || "").trim().toUpperCase();
-  var sinif = sinifRaw.indexOf("MEZUN") >= 0
-    ? "MEZUN"
-    : (sinifRaw.match(/\d+/) ? sinifRaw.match(/\d+/)[0] : "");
+      var sinif = (sinifRaw.indexOf("MEZUN") >= 0 || sinifRaw === "M")
+      ? "MEZUN"
+      : (sinifRaw.match(/\d+/) ? sinifRaw.match(/\d+/)[0] : "");
   var alan = alanBul();
   var seciliAlan = alan || "SAY";
   var tObj = (typeof T !== "undefined" && T) ? T : {};
@@ -951,7 +951,8 @@ if (tabBtns[1]) tabBtns[1].textContent = "AYT (Maarif)";
  if (tabEl) tabEl.style.display = "grid";
 if (tabBtns[0]) tabBtns[0].textContent = "TYT";
 if (tabBtns[1]) tabBtns[1].textContent = "AYT";
-  baslikEl.textContent = (sinif === "MEZUN" ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
+      var isMezun = sinif === "MEZUN" || sinif === "M" || sinifRaw.indexOf("MEZUN") >= 0;
+    baslikEl.textContent = (isMezun ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
   if (aktifSekme === "AYT") {
     notEl.textContent = "AYT konuları (" + seciliAlan + ")";
     return safeListe(
