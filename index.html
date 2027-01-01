@@ -870,6 +870,11 @@ window.addEventListener("load", function () {
     Object.keys(alan11).forEach(function (k) { merged11[k] = alan11[k]; });
     return merged11;
   }
+  function safeListe(obj, fallback) {
+  if (obj && typeof obj === "object") return tToListe(obj);
+  return (fallback && typeof fallback === "object") ? fallback : {};
+}
+
 function tToListe(mapObj) {
   var out = {};
   if (!mapObj) return out;
@@ -892,13 +897,13 @@ function aktifMufredatGetir() {
     tabEl.style.display = "none";
     baslikEl.textContent = "9. Sınıf Maarif";
     notEl.textContent = "9. sınıf ortak Maarif müfredatı.";
-    return tObj["9. sınıf"] ? tToListe(tObj["9. sınıf"]) : MAARIF_9;
+    return safeListe(tObj["9. sınıf"], typeof MAARIF_9 !== "undefined" ? MAARIF_9 : null);
   }
   if (sinif === "10") {
     tabEl.style.display = "none";
     baslikEl.textContent = "10. Sınıf Maarif";
     notEl.textContent = "10. sınıf ortak Maarif müfredatı.";
-    return tObj["10. sınıf"] ? tToListe(tObj["10. sınıf"]) : MAARIF_10;
+    return safeListe(tObj["10. sınıf"], typeof MAARIF_10 !== "undefined" ? MAARIF_10 : null);
   }
   if (sinif === "11") {
     tabEl.style.display = "grid";
@@ -908,17 +913,31 @@ function aktifMufredatGetir() {
       baslikEl.textContent = "11. Sınıf · Alan Seçimi Gerekli";
       notEl.textContent = "Alan seçilene kadar varsayılan Maarif 11 listesi gösterilir.";
       if (aktifSekme === "AYT") {
-        return tObj.AYT ? tToListe(tObj.AYT) : MAARIF_11_AYT_ALAN.SAY;
+        return safeListe(
+          tObj.AYT,
+          typeof MAARIF_11_AYT_ALAN !== "undefined" ? MAARIF_11_AYT_ALAN.SAY : null
+        );
       }
-      return tObj["11. sınıf"] ? tToListe(tObj["11. sınıf"]) : MAARIF_11_ORTAK;
+      return safeListe(
+        tObj["11. sınıf"],
+        typeof MAARIF_11_ORTAK !== "undefined" ? MAARIF_11_ORTAK : null
+      );
     }
     baslikEl.textContent = "11. Sınıf · " + alan;
     if (aktifSekme === "AYT") {
       notEl.textContent = "11. sınıf Maarif uyumlu AYT konuları (" + alan + ")";
-      return tObj.AYT ? tToListe(tObj.AYT) : (MAARIF_11_AYT_ALAN[alan] || MAARIF_11_AYT_ALAN.SAY);
+      return safeListe(
+        tObj.AYT,
+        typeof MAARIF_11_AYT_ALAN !== "undefined"
+          ? (MAARIF_11_AYT_ALAN[alan] || MAARIF_11_AYT_ALAN.SAY)
+          : null
+      );
     }
     notEl.textContent = "11. sınıf Maarif konuları (" + alan + ")";
-    return tObj["11. sınıf"] ? tToListe(tObj["11. sınıf"]) : maarif11Getir(alan);
+    return safeListe(
+      tObj["11. sınıf"],
+      typeof maarif11Getir === "function" ? maarif11Getir(alan) : null
+    );
   }
 
   // 12. sınıf ve Mezun: TYT / AYT
@@ -928,11 +947,18 @@ function aktifMufredatGetir() {
   baslikEl.textContent = (sinif === "MEZUN" ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
   if (aktifSekme === "AYT") {
     notEl.textContent = "AYT konuları (" + seciliAlan + ")";
-    return tObj.AYT ? tToListe(tObj.AYT) : (ESKI_AYT_ALAN[seciliAlan] || ESKI_AYT_ALAN.SAY);
+    return safeListe(
+      tObj.AYT,
+      typeof ESKI_AYT_ALAN !== "undefined"
+        ? (ESKI_AYT_ALAN[seciliAlan] || ESKI_AYT_ALAN.SAY)
+        : null
+    );
   }
   notEl.textContent = "TYT konuları";
-  return tObj.TYT ? tToListe(tObj.TYT) : ESKI_TYT;
+  return safeListe(tObj.TYT, typeof ESKI_TYT !== "undefined" ? ESKI_TYT : null);
 }
+
+  
 
   function renderListe() {
     var mufredat = aktifMufredatGetir();
