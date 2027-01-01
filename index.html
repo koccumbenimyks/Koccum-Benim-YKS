@@ -870,54 +870,69 @@ window.addEventListener("load", function () {
     Object.keys(alan11).forEach(function (k) { merged11[k] = alan11[k]; });
     return merged11;
   }
+function tToListe(mapObj) {
+  var out = {};
+  if (!mapObj) return out;
+  Object.keys(mapObj).forEach(function (ders) {
+    var val = mapObj[ders];
+    out[ders] = Array.isArray(val)
+      ? val.slice()
+      : String(val || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  });
+  return out;
+}
 
-  function aktifMufredatGetir() {
-    var sinif = sinifBul();
-    var alan = alanBul();
-    var seciliAlan = alan || "SAY";
+function aktifMufredatGetir() {
+  var sinif = sinifBul();
+  var alan = alanBul();
+  var seciliAlan = alan || "SAY";
+  var tObj = (typeof T !== "undefined" && T) ? T : {};
 
-    if (sinif === "9") {
-      tabsEl.style.display = "none";
-      baslikEl.textContent = "9. Sınıf Maarif";
-      notEl.textContent = "9. sınıf ortak Maarif müfredatı.";
-      return MAARIF_9;
-    }
-    if (sinif === "10") {
-      tabsEl.style.display = "none";
-      baslikEl.textContent = "10. Sınıf Maarif";
-      notEl.textContent = "10. sınıf ortak Maarif müfredatı.";
-      return MAARIF_10;
-    }
-    if (sinif === "11") {
-      tabsEl.style.display = "grid";
-      tabBtns[0].textContent = "Maarif 11";
-      tabBtns[1].textContent = "AYT (Maarif)";
-      if (!alan) {
-        baslikEl.textContent = "11. Sınıf · Alan Seçimi Gerekli";
-        notEl.textContent = "Alan seçilene kadar varsayılan Maarif 11 listesi gösterilir.";
-        return aktifSekme === "AYT" ? MAARIF_11_AYT_ALAN.SAY : MAARIF_11_ORTAK;
-      }
-      baslikEl.textContent = "11. Sınıf · " + alan;
-      if (aktifSekme === "AYT") {
-        notEl.textContent = "11. sınıf Maarif uyumlu AYT konuları (" + alan + ")";
-        return MAARIF_11_AYT_ALAN[alan] || MAARIF_11_AYT_ALAN.SAY;
-      }
-      notEl.textContent = "11. sınıf Maarif konuları (" + alan + ")";
-      return maarif11Getir(alan);
-    }
-
-    // 12. sınıf ve Mezun: Eski müfredat (TYT / AYT)
-    tabsEl.style.display = "grid";
-    tabBtns[0].textContent = "TYT";
-    tabBtns[1].textContent = "AYT";
-    baslikEl.textContent = (sinif === "MEZUN" ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
-    if (aktifSekme === "AYT") {
-      notEl.textContent = "Eski müfredat AYT (" + seciliAlan + ")";
-      return ESKI_AYT_ALAN[seciliAlan] || ESKI_AYT_ALAN.SAY;
-    }
-    notEl.textContent = "Eski müfredat TYT";
-    return ESKI_TYT;
+  if (sinif === "9") {
+    tabEl.style.display = "none";
+    baslikEl.textContent = "9. Sınıf Maarif";
+    notEl.textContent = "9. sınıf ortak Maarif müfredatı.";
+    return tObj["9. sınıf"] ? tToListe(tObj["9. sınıf"]) : MAARIF_9;
   }
+  if (sinif === "10") {
+    tabEl.style.display = "none";
+    baslikEl.textContent = "10. Sınıf Maarif";
+    notEl.textContent = "10. sınıf ortak Maarif müfredatı.";
+    return tObj["10. sınıf"] ? tToListe(tObj["10. sınıf"]) : MAARIF_10;
+  }
+  if (sinif === "11") {
+    tabEl.style.display = "grid";
+    tabBtns[0].textContent = "Maarif 11";
+    tabBtns[1].textContent = "AYT (Maarif)";
+    if (!alan) {
+      baslikEl.textContent = "11. Sınıf · Alan Seçimi Gerekli";
+      notEl.textContent = "Alan seçilene kadar varsayılan Maarif 11 listesi gösterilir.";
+      if (aktifSekme === "AYT") {
+        return tObj.AYT ? tToListe(tObj.AYT) : MAARIF_11_AYT_ALAN.SAY;
+      }
+      return tObj["11. sınıf"] ? tToListe(tObj["11. sınıf"]) : MAARIF_11_ORTAK;
+    }
+    baslikEl.textContent = "11. Sınıf · " + alan;
+    if (aktifSekme === "AYT") {
+      notEl.textContent = "11. sınıf Maarif uyumlu AYT konuları (" + alan + ")";
+      return tObj.AYT ? tToListe(tObj.AYT) : (MAARIF_11_AYT_ALAN[alan] || MAARIF_11_AYT_ALAN.SAY);
+    }
+    notEl.textContent = "11. sınıf Maarif konuları (" + alan + ")";
+    return tObj["11. sınıf"] ? tToListe(tObj["11. sınıf"]) : maarif11Getir(alan);
+  }
+
+  // 12. sınıf ve Mezun: TYT / AYT
+  tabEl.style.display = "grid";
+  tabBtns[0].textContent = "TYT";
+  tabBtns[1].textContent = "AYT";
+  baslikEl.textContent = (sinif === "MEZUN" ? "Mezun" : "12. Sınıf") + " · " + seciliAlan;
+  if (aktifSekme === "AYT") {
+    notEl.textContent = "AYT konuları (" + seciliAlan + ")";
+    return tObj.AYT ? tToListe(tObj.AYT) : (ESKI_AYT_ALAN[seciliAlan] || ESKI_AYT_ALAN.SAY);
+  }
+  notEl.textContent = "TYT konuları";
+  return tObj.TYT ? tToListe(tObj.TYT) : ESKI_TYT;
+}
 
   function renderListe() {
     var mufredat = aktifMufredatGetir();
