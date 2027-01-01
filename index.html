@@ -962,9 +962,11 @@ function aktifMufredatGetir() {
 }
 
   function renderListe() {
-    var mufredat = aktifMufredatGetir();
-    var dersler = Object.keys(mufredat);
-    listeEl.innerHTML = "";
+      listeEl.innerHTML = "";
+  var mufredat = aktifMufredatGetir();
+  if (!mufredat || typeof mufredat !== "object") mufredat = {};
+  var dersler = Object.keys(mufredat);
+
 
     tabBtns.forEach(function (tab) {
       tab.classList.toggle("active", tab.getAttribute("data-sinav") === aktifSekme);
