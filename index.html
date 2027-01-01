@@ -1036,6 +1036,8 @@ function baglaInput() {
       renderListe();
     } catch (err) {
       console.error("renderListe hata:", err);
+      if (listeEl) listeEl.textContent = "Hata: " + (err && err.message ? err.message : err);
+
     }
     if (pop) pop.classList.add("open");
   };
